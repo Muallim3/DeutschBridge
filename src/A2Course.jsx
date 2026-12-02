@@ -1706,91 +1706,44 @@ export default function A2Course() {
   const [view, setView] = useState('overview');
   const [sectionIndex, setSectionIndex] = useState(0);
   const [lessonIndex, setLessonIndex] = useState(0);
-  const [tab, setTab] = useState('vocabulary');
-
+  const [tab, setTab] = useState('lesson-guide');
   const [completedLessons, setCompletedLessons] = useState(
     () => readStorage(A2_STORAGE.completed, [])
   );
-
-  const [completedSections, setCompletedSections] = useState(
-    () => readStorage(A2_STORAGE.sections, [])
-  );
-
   const [writingAnswers, setWritingAnswers] = useState(
     () => readStorage(A2_STORAGE.writing, {})
   );
-
-  const [quizAnswers, setQuizAnswers] = useState({});
-  const [showQuizResults, setShowQuizResults] = useState(false);
-
-  const [assessmentAnswers, setAssessmentAnswers] = useState({});
-  const [showAssessmentResults, setShowAssessmentResults] = useState(false);
-
-  const [listeningAnswers, setListeningAnswers] = useState({});
-  const [showListeningResults, setShowListeningResults] = useState(false);
-
+  const [sentenceAnswers, setSentenceAnswers] = useState(
+    () => readStorage('deutschbridge-a2-sentence-building', {})
+  );
+  const [revealedListening, setRevealedListening] = useState({});
   const [audioSpeed, setAudioSpeed] = useState(0.85);
 
   const section = A2_SECTIONS[sectionIndex];
   const lesson = section?.lessons[lessonIndex];
+  const lessonKey = `${section?.id}-${lessonIndex}`;
+  const totalLessons = A2_SECTIONS.reduce((total, item) => total + item.lessons.length, 0);
+  const progress = Math.round((completedLessons.length / totalLessons) * 100);
 
-  const totalLessons = A2_SECTIONS.reduce(
-    (total, item) => total + item.lessons.length,
-    0
-  );
+  useEffect(() => writeStorage(A2_STORAGE.completed, completedLessons), [completedLessons]);
+  useEffect(() => writeStorage(A2_STORAGE.writing, writingAnswers), [writingAnswers]);
+  useEffect(() => writeStorage('deutschbridge-a2-sentence-building', sentenceAnswers), [sentenceAnswers]);
 
-  const progress = Math.round(
-    (completedLessons.length / totalLessons) * 100
-  );
-
-  useEffect(() => {
-    writeStorage(A2_STORAGE.completed, completedLessons);
-  }, [completedLessons]);
-
-  useEffect(() => {
-    writeStorage(A2_STORAGE.sections, completedSections);
-  }, [completedSections]);
-
-  useEffect(() => {
-    writeStorage(A2_STORAGE.writing, writingAnswers);
-  }, [writingAnswers]);
-
-  useEffect(() => {
-    return () => {
-      if (
-        typeof window !== 'undefined' &&
-        'speechSynthesis' in window
-      ) {
-        window.speechSynthesis.cancel();
-      }
-    };
+  useEffect(() => () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
   }, []);
 
-  const lessonKey = `${section?.id}-${lessonIndex}`;
-
-  const isLessonCompleted = key => completedLessons.includes(key);
-
   const markLessonComplete = key => {
-    setCompletedLessons(previous =>
-      previous.includes(key) ? previous : [...previous, key]
-    );
-  };
-
-  const updateWriting = value => {
-    setWritingAnswers(previous => ({
-      ...previous,
-      [lessonKey]: value
-    }));
+    setCompletedLessons(previous => previous.includes(key) ? previous : [...previous, key]);
   };
 
   const openLesson = (sIndex, lIndex) => {
     setSectionIndex(sIndex);
     setLessonIndex(lIndex);
-    setTab('vocabulary');
-    setQuizAnswers({});
-    setShowQuizResults(false);
-    setListeningAnswers({});
-    setShowListeningResults(false);
+    setTab('lesson-guide');
+    setRevealedListening({});
     setView('lesson');
   };
 
@@ -1801,824 +1754,280 @@ export default function A2Course() {
 
   const goToNextLesson = () => {
     markLessonComplete(lessonKey);
-
     if (lessonIndex < section.lessons.length - 1) {
       openLesson(sectionIndex, lessonIndex + 1);
-      return;
-    }
-
-    setView('section');
-  };
-
-  const goToPreviousLesson = () => {
-    if (lessonIndex > 0) {
-      openLesson(sectionIndex, lessonIndex - 1);
     } else {
       setView('section');
     }
   };
 
-  const calculateQuizScore = () => {
-    return lesson.quiz.reduce((score, question, index) => {
-      return score + (
-        quizAnswers[index] === question.answer ? 1 : 0
-      );
-    }, 0);
+  const goToPreviousLesson = () => {
+    if (lessonIndex > 0) openLesson(sectionIndex, lessonIndex - 1);
+    else setView('section');
   };
 
-  const calculateListeningScore = () => {
-    return lesson.listening.questions.reduce((score, question, index) => {
-      return score + (
-        listeningAnswers[index] === question[2] ? 1 : 0
-      );
-    }, 0);
-  };
-
-  const assessmentQuestions = section
-    ? section.lessons.flatMap((item, lessonNumber) =>
-        item.quiz.map((question, questionNumber) => ({
-          ...question,
-          id: `${lessonNumber}-${questionNumber}`
-        }))
-      )
-    : [];
-
-  const calculateAssessmentScore = () => {
-    return assessmentQuestions.reduce((score, question) => {
-      return score + (
-        assessmentAnswers[question.id] === question.answer ? 1 : 0
-      );
-    }, 0);
-  };
-
-  const finishAssessment = () => {
-    const score = calculateAssessmentScore();
-    const percentage = Math.round(
-      (score / assessmentQuestions.length) * 100
-    );
-
-    if (percentage >= 70) {
-      setCompletedSections(previous =>
-        previous.includes(section.id)
-          ? previous
-          : [...previous, section.id]
-      );
-
-      setCompletedLessons(previous => {
-        const updated = [...previous];
-
-        section.lessons.forEach((_, index) => {
-          const key = `${section.id}-${index}`;
-
-          if (!updated.includes(key)) {
-            updated.push(key);
-          }
-        });
-
-        return updated;
-      });
-    }
-
-    setShowAssessmentResults(true);
-  };
-
-  /* =======================================================
-     OVERVIEW
-  ======================================================= */
+  const tabs = [
+    ['lesson-guide', '🧭 Lesson Guide'],
+    ['vocabulary', '📚 Vocabulary'],
+    ['grammar', '📖 Grammar'],
+    ['sentence-building', '🧩 Sentence Building'],
+    ['dialogue', '💬 Conversation'],
+    ['reading', '📕 Reading'],
+    ['listening', '🎧 Listening'],
+    ['speaking', '🗣️ Speaking'],
+    ['writing', '✍️ Writing']
+  ];
 
   const renderOverview = () => (
     <div style={styles.page}>
       <div style={styles.hero}>
         <div style={{ fontSize: '42px' }}>🇩🇪</div>
-
         <h1 style={styles.heroTitle}>DeutschBridge A2</h1>
-
-        <p style={styles.heroText}>
-          Elementary German — Build confidence in everyday communication.
-        </p>
-
+        <p style={styles.heroText}>Elementary German — develop confidence, accuracy and independence in everyday communication.</p>
         <div style={styles.progressCard}>
-          <div style={styles.flexBetween}>
-            <strong>Your A2 Progress</strong>
-            <strong>{progress}%</strong>
-          </div>
-
+          <div style={styles.flexBetween}><strong>Your A2 Progress</strong><strong>{progress}%</strong></div>
           <ProgressBar value={progress} />
-
-          <small>
-            {completedLessons.length} of {totalLessons} lessons completed
-          </small>
+          <small>{completedLessons.length} of {totalLessons} lessons completed</small>
         </div>
       </div>
-
       <div style={styles.card}>
-        <h3>🎧 Audio Settings</h3>
-
-        <label>
-          German pronunciation speed:{' '}
-          <select
-            value={audioSpeed}
-            onChange={event => setAudioSpeed(Number(event.target.value))}
-            style={styles.select}
-          >
-            <option value="0.65">Slow</option>
-            <option value="0.85">Normal</option>
-            <option value="1">Natural</option>
+        <h3>🎧 German audio settings</h3>
+        <label>Pronunciation speed:{' '}
+          <select value={audioSpeed} onChange={event => setAudioSpeed(Number(event.target.value))} style={styles.select}>
+            <option value="0.65">Slow and clear</option>
+            <option value="0.85">Normal learning speed</option>
+            <option value="1">Natural speed</option>
             <option value="1.15">Fast</option>
           </select>
         </label>
+        <p style={styles.muted}>Use the audio button beside German text to hear its pronunciation. Start slowly, then repeat at natural speed.</p>
       </div>
-
+      <div style={styles.card}>
+        <h2>How to study A2</h2>
+        <ol style={{ lineHeight: 1.9, paddingLeft: '22px' }}>
+          <li>Understand the lesson goal before memorising new words.</li>
+          <li>Learn vocabulary with its article, meaning and pronunciation.</li>
+          <li>Study the grammar explanation and notice how the example sentences are built.</li>
+          <li>Create your own sentences, then practise the conversation aloud.</li>
+          <li>Read and listen for meaning before checking the comprehension support.</li>
+          <li>Speak aloud and complete the writing task in your own words.</li>
+        </ol>
+        <p style={styles.muted}>There are no timed tests or pass marks in this learning version. Move forward when you have studied and practised the lesson.</p>
+      </div>
       <h2 style={styles.sectionHeading}>A2 Learning Sections</h2>
-
       <div style={styles.sectionGrid}>
         {A2_SECTIONS.map((item, index) => {
-          const sectionLessons = item.lessons.length;
-
-          const completed = item.lessons.filter(
-            (_, lessonNumber) =>
-              completedLessons.includes(`${item.id}-${lessonNumber}`)
-          ).length;
-
-          const percentage = Math.round(
-            (completed / sectionLessons) * 100
-          );
-
+          const count = item.lessons.length;
+          const done = item.lessons.filter((_, n) => completedLessons.includes(`${item.id}-${n}`)).length;
           return (
             <div key={item.id} style={styles.sectionCard}>
               <div style={{ fontSize: '32px' }}>{item.icon}</div>
-
-              <h3>
-                Section {item.id}: {item.title}
-              </h3>
-
-              <ProgressBar value={percentage} />
-
-              <small>
-                {completed}/{sectionLessons} lessons completed
-              </small>
-
-              {completedSections.includes(item.id) && (
-                <p style={styles.successText}>✓ Assessment passed</p>
-              )}
-
-              <button
-                type="button"
-                style={styles.primaryButton}
-                onClick={() => openSection(index)}
-              >
-                Open Section
-              </button>
+              <h3>Section {item.id}: {item.title}</h3>
+              <ProgressBar value={Math.round((done / count) * 100)} />
+              <small>{done}/{count} lessons studied</small>
+              <button type="button" style={styles.primaryButton} onClick={() => openSection(index)}>Open Section</button>
             </div>
           );
         })}
       </div>
     </div>
   );
-
-  /* =======================================================
-     SECTION OVERVIEW
-  ======================================================= */
 
   const renderSection = () => (
     <div style={styles.page}>
-      <button
-        type="button"
-        style={styles.backButton}
-        onClick={() => setView('overview')}
-      >
-        ← Back to A2 Overview
-      </button>
-
+      <button type="button" style={styles.backButton} onClick={() => setView('overview')}>← Back to A2 Overview</button>
       <div style={styles.card}>
-        <h1>
-          {section.icon} Section {section.id}
-        </h1>
-
+        <h1>{section.icon} Section {section.id}</h1>
         <h2>{section.title}</h2>
-
-        <p>
-          Complete both lessons and take the section assessment.
-        </p>
-
+        <p>Work through the lessons in order. Each lesson develops vocabulary, grammar, sentence construction and practical communication.</p>
         {section.lessons.map((item, index) => {
           const key = `${section.id}-${index}`;
-          const completed = isLessonCompleted(key);
-
+          const completed = completedLessons.includes(key);
           return (
             <div key={key} style={styles.lessonCard}>
-              <div>
-                <h3>
-                  Lesson {index + 1}: {item.title}
-                </h3>
-
-                <span style={completed ? styles.successText : styles.muted}>
-                  {completed ? '✓ Completed' : 'Not completed'}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                style={styles.primaryButton}
-                onClick={() => openLesson(sectionIndex, index)}
-              >
-                {completed ? 'Review Lesson' : 'Start Lesson'}
-              </button>
+              <div><h3>Lesson {index + 1}: {item.title}</h3><span style={completed ? styles.successText : styles.muted}>{completed ? '✓ Studied' : 'Not yet completed'}</span></div>
+              <button type="button" style={styles.primaryButton} onClick={() => openLesson(sectionIndex, index)}>{completed ? 'Review Lesson' : 'Start Lesson'}</button>
             </div>
           );
         })}
-
-        <button
-          type="button"
-          style={styles.assessmentButton}
-          onClick={() => {
-            setAssessmentAnswers({});
-            setShowAssessmentResults(false);
-            setView('assessment');
-          }}
-        >
-          📝 Start Section Assessment
-        </button>
       </div>
     </div>
   );
 
-  /* =======================================================
-     LESSON TABS
-  ======================================================= */
-
-  const tabs = [
-    ['vocabulary', '📚 Vocabulary'],
-    ['grammar', '📖 Grammar'],
-    ['dialogue', '💬 Dialogue'],
-    ['reading', '📕 Reading'],
-    ['listening', '🎧 Listening'],
-    ['speaking', '🗣️ Speaking'],
-    ['writing', '✍️ Writing'],
-    ['quiz', '📝 Quiz']
-  ];
+  const renderLessonGuide = () => (
+    <div style={styles.card}>
+      <h2>🧭 Lesson guide</h2>
+      <p>This lesson is part of <strong>{section.title}</strong>. The goal is to understand the language pattern, recognise it when reading or listening, and use it in your own conversation.</p>
+      <div style={styles.exampleCard}>
+        <h3>Study sequence</h3>
+        <ol style={{ lineHeight: 1.9, paddingLeft: '22px' }}>
+          <li>Preview the vocabulary and listen to each German item.</li>
+          <li>Read the grammar explanation. Pay attention to the position of verbs and other sentence parts.</li>
+          <li>Study each example and identify the words that carry the meaning.</li>
+          <li>Build original sentences using the pattern.</li>
+          <li>Practise the dialogue as both speakers: listen, repeat, then speak without reading.</li>
+          <li>Complete the reading, listening, speaking and writing activities.</li>
+        </ol>
+      </div>
+      <p><strong>Lesson focus:</strong> {lesson.grammar.title}</p>
+      <p>{lesson.grammar.explanation}</p>
+    </div>
+  );
 
   const renderVocabulary = () => (
     <div style={styles.card}>
       <h2>📚 Vocabulary</h2>
-
-      <p>Learn these words and listen to their German pronunciation.</p>
-
+      <p>Learn the meaning and pronunciation. Say each item aloud, then cover the English meaning and try to recall it.</p>
       {lesson.vocabulary.map(([word, meaning], index) => (
         <div key={index} style={styles.vocabularyRow}>
-          <div>
-            <strong>
-              <GermanText speed={audioSpeed}>{word}</GermanText>
-            </strong>
-
-            <div style={styles.translation}>{meaning}</div>
-          </div>
+          <strong><GermanText speed={audioSpeed}>{word}</GermanText></strong>
+          <div style={styles.translation}>{meaning}</div>
         </div>
       ))}
+      <div style={styles.exampleCard}><strong>Active recall:</strong><p>After studying the list, choose five words and make a complete German sentence with each one. Do not only repeat the vocabulary item by itself.</p></div>
     </div>
   );
 
   const renderGrammar = () => (
     <div style={styles.card}>
-      <h2>📖 {lesson.grammar.title}</h2>
-
-      <p>{lesson.grammar.explanation}</p>
-
-      <h3>Grammar Rules</h3>
-
+      <h2>📖 Grammar: {lesson.grammar.title}</h2>
+      <h3>1. Understand the idea</h3>
+      <p style={{ lineHeight: 1.8 }}>{lesson.grammar.explanation}</p>
+      <h3>2. Notice the form</h3>
       {lesson.grammar.rules.map((rule, index) => {
         const parts = rule.split('—');
-
-        return (
-          <div key={index} style={styles.grammarRule}>
-            <GermanText speed={audioSpeed}>
-              {parts[0].trim()}
-            </GermanText>
-
-            {parts[1] && (
-              <span style={styles.translation}>
-                {parts[1].trim()}
-              </span>
-            )}
-          </div>
-        );
+        return <div key={index} style={styles.grammarRule}><GermanText speed={audioSpeed}>{parts[0].trim()}</GermanText>{parts[1] && <div style={styles.translation}>{parts[1].trim()}</div>}</div>;
       })}
+      <h3>3. Study the examples</h3>
+      {lesson.grammar.examples.map(([german, english], index) => (
+        <div key={index} style={styles.exampleCard}><GermanText speed={audioSpeed}>{german}</GermanText><div style={styles.translation}>{english}</div></div>
+      ))}
+      <div style={styles.exampleCard}>
+        <h3>How to learn this grammar</h3>
+        <ol style={{ lineHeight: 1.8, paddingLeft: '22px' }}>
+          <li>Read the German sentence and listen to it.</li>
+          <li>Identify the subject and the verb.</li>
+          <li>Notice which word or ending changes and why.</li>
+          <li>Replace one part of the example with your own information.</li>
+          <li>Say your new sentence aloud and check that it still follows the pattern.</li>
+        </ol>
+      </div>
+    </div>
+  );
 
-      <h3>Examples</h3>
-
+  const renderSentenceBuilding = () => (
+    <div style={styles.card}>
+      <h2>🧩 Sentence building</h2>
+      <p>Do not memorise a sentence as one fixed block. Learn how its parts work, then change the information to express your own meaning.</p>
+      <h3>Step 1 — Use the lesson patterns</h3>
       {lesson.grammar.examples.map(([german, english], index) => (
         <div key={index} style={styles.exampleCard}>
-          <GermanText speed={audioSpeed}>{german}</GermanText>
-          <div style={styles.translation}>{english}</div>
+          <strong>Model {index + 1}</strong><p><GermanText speed={audioSpeed}>{german}</GermanText></p><div style={styles.translation}>{english}</div>
         </div>
       ))}
+      <h3>Step 2 — Build your own sentences</h3>
+      <p>Write at least three original German sentences using the grammar from this lesson. Change the subject, time, place or activity where possible. Try not to copy the model sentences word for word.</p>
+      <textarea rows={7} style={styles.textarea} value={sentenceAnswers[lessonKey] || ''} onChange={event => setSentenceAnswers(previous => ({ ...previous, [lessonKey]: event.target.value }))} placeholder="Write your own German sentences here..." />
+      <p style={styles.successText}>✓ Your sentence-building practice is saved automatically on this device.</p>
+      <div style={styles.exampleCard}><strong>Self-check:</strong><ul style={{ lineHeight: 1.8 }}><li>Does the sentence begin with a clear subject or another meaningful element?</li><li>Is the conjugated verb in the correct position?</li><li>Are the endings and pronouns correct for the subject?</li><li>Does the sentence communicate the meaning you intended?</li></ul></div>
     </div>
   );
 
   const renderDialogue = () => (
     <div style={styles.card}>
-      <h2>💬 Dialogue Practice</h2>
-
+      <h2>💬 Conversation practice</h2>
+      <p>First listen to the dialogue line by line. Then read both roles aloud. Finally, cover the English translation and try to perform the conversation from memory.</p>
       {lesson.dialogue.map(([speaker, german, english], index) => (
-        <div key={index} style={styles.dialogueRow}>
-          <strong>{speaker}</strong>
-
-          <div>
-            <GermanText speed={audioSpeed}>{german}</GermanText>
-            <div style={styles.translation}>{english}</div>
-          </div>
-        </div>
+        <div key={index} style={styles.dialogueRow}><strong>{speaker}</strong><div><GermanText speed={audioSpeed}>{german}</GermanText><div style={styles.translation}>{english}</div></div></div>
       ))}
+      <div style={styles.exampleCard}><h3>Make the conversation your own</h3><p>Repeat the dialogue, but change the names, times, places or activities so that the conversation becomes true for your life.</p></div>
     </div>
   );
 
   const renderReading = () => (
     <div style={styles.card}>
       <h2>📕 {lesson.reading.title}</h2>
-
-      <div style={styles.readingBox}>
-        {lesson.reading.text.map((sentence, index) => (
-          <p key={index}>
-            <GermanText speed={audioSpeed}>{sentence}</GermanText>
-          </p>
-        ))}
-      </div>
-
-      <h3>Reading Comprehension</h3>
-
-      {lesson.reading.questions.map(([question, answer], index) => (
-        <div key={index} style={styles.questionCard}>
-          <strong>
-            <GermanText speed={audioSpeed}>{question}</GermanText>
-          </strong>
-
-          <p style={styles.translation}>
-            Answer: {answer}
-          </p>
-        </div>
-      ))}
+      <p>Read once for the general meaning. Read again and listen to each sentence. Notice familiar vocabulary and how the grammar appears in a real text.</p>
+      <div style={styles.readingBox}>{lesson.reading.text.map((sentence, index) => <p key={index}><GermanText speed={audioSpeed}>{sentence}</GermanText></p>)}</div>
+      <h3>Reading comprehension</h3>
+      {lesson.reading.questions.map(([question, answer], index) => <div key={index} style={styles.questionCard}><strong><GermanText speed={audioSpeed}>{question}</GermanText></strong><p style={styles.translation}>Answer: {answer}</p></div>)}
+      <p style={styles.muted}>Try answering each question aloud in a complete German sentence before looking at the suggested answer.</p>
     </div>
   );
 
   const renderListening = () => (
     <div style={styles.card}>
-      <h2>🎧 Listening Practice</h2>
-
-      <p>Listen carefully to the German passage.</p>
-
-      <div style={styles.readingBox}>
-        <GermanText speed={audioSpeed}>
-          {lesson.listening.text}
-        </GermanText>
-
-        <div style={styles.audioControls}>
-          <A2AudioButton
-            text={lesson.listening.text}
-            speed={0.85}
-            label="Normal Speed"
-          />
-
-          <A2AudioButton
-            text={lesson.listening.text}
-            speed={0.65}
-            label="Slow Speed"
-          />
-        </div>
-      </div>
-
-      <h3>Listening Questions</h3>
-
+      <h2>🎧 Listening practice</h2>
+      <p>Listen once without reading. Focus on the topic and the words you recognise. Listen again while following the text, then listen a third time without looking.</p>
+      <div style={styles.readingBox}><GermanText speed={audioSpeed}>{lesson.listening.text}</GermanText><div style={styles.audioControls}><A2AudioButton text={lesson.listening.text} speed={0.85} label="Normal speed" /><A2AudioButton text={lesson.listening.text} speed={0.65} label="Slow speed" /></div></div>
+      <h3>Check your understanding</h3>
       {lesson.listening.questions.map((item, index) => {
         const [question, options, answer] = item;
-
-        return (
-          <div key={index} style={styles.questionCard}>
-            <strong>
-              {index + 1}. <GermanText speed={audioSpeed}>{question}</GermanText>
-            </strong>
-
-            {options.map((option, optionIndex) => (
-              <label key={optionIndex} style={styles.option}>
-                <input
-                  type="radio"
-                  name={`listening-${index}`}
-                  checked={listeningAnswers[index] === optionIndex}
-                  onChange={() => {
-                    setListeningAnswers(previous => ({
-                      ...previous,
-                      [index]: optionIndex
-                    }));
-
-                    setShowListeningResults(false);
-                  }}
-                />
-
-                {option}
-              </label>
-            ))}
-
-            {showListeningResults && (
-              <p style={
-                listeningAnswers[index] === answer
-                  ? styles.successText
-                  : styles.errorText
-              }>
-                {listeningAnswers[index] === answer
-                  ? '✓ Correct!'
-                  : `✗ Correct answer: ${options[answer]}`}
-              </p>
-            )}
-          </div>
-        );
+        const key = `${lessonKey}-${index}`;
+        return <div key={index} style={styles.questionCard}><strong>{index + 1}. <GermanText speed={audioSpeed}>{question}</GermanText></strong><ul style={{ lineHeight: 1.8 }}>{options.map((option, optionIndex) => <li key={optionIndex}>{option}</li>)}</ul><button type="button" style={styles.secondaryButton} onClick={() => setRevealedListening(previous => ({ ...previous, [key]: !previous[key] }))}>{revealedListening[key] ? 'Hide suggested answer' : 'Reveal suggested answer'}</button>{revealedListening[key] && <p style={styles.successText}>Suggested answer: {options[answer]}</p>}</div>;
       })}
-
-      <button
-        type="button"
-        style={styles.primaryButton}
-        onClick={() => setShowListeningResults(true)}
-      >
-        Check Listening Answers
-      </button>
-
-      {showListeningResults && (
-        <h3>
-          Listening Score: {calculateListeningScore()} / {lesson.listening.questions.length}
-        </h3>
-      )}
+      <p style={styles.muted}>These are comprehension prompts, not a scored test. The aim is to understand the spoken message and explain what you heard.</p>
     </div>
   );
 
   const renderSpeaking = () => (
     <div style={styles.card}>
-      <h2>🗣️ Speaking Practice</h2>
-
-      <p>Listen to each question and answer aloud in German.</p>
-
-      {lesson.speaking.map((prompt, index) => (
-        <div key={index} style={styles.questionCard}>
-          <strong>Question {index + 1}</strong>
-
-          <p>
-            <GermanText speed={audioSpeed}>{prompt}</GermanText>
-          </p>
-
-          <textarea
-            placeholder="Write your spoken answer here if you want to practise..."
-            style={styles.textarea}
-            rows={3}
-          />
-        </div>
-      ))}
+      <h2>🗣️ Speaking practice</h2>
+      <p>Answer each prompt aloud in German. Begin with a short answer, then add a reason, detail or example. Listen to the prompt first if you need support.</p>
+      {lesson.speaking.map((prompt, index) => <div key={index} style={styles.questionCard}><strong>Speaking task {index + 1}</strong><p><GermanText speed={audioSpeed}>{prompt}</GermanText></p><textarea rows={3} style={styles.textarea} placeholder="Optional: write key words to help you prepare your spoken answer..." /></div>)}
+      <div style={styles.exampleCard}><strong>Fluency routine:</strong><p>Speak for 30–60 seconds. Do not stop after every mistake. Finish your idea, then repeat the answer and improve one or two sentences.</p></div>
     </div>
   );
 
   const renderWriting = () => (
     <div style={styles.card}>
-      <h2>✍️ Writing Practice</h2>
-
-      <div style={styles.readingBox}>
-        <strong>Your writing task:</strong>
-
-        <p>
-          <GermanText speed={audioSpeed}>
-            {lesson.writing.prompt}
-          </GermanText>
-        </p>
-      </div>
-
-      <textarea
-        value={writingAnswers[lessonKey] || ''}
-        onChange={event => updateWriting(event.target.value)}
-        placeholder="Write your German answer here..."
-        rows={10}
-        style={styles.textarea}
-      />
-
-      <p style={styles.successText}>
-        ✓ Your writing is saved automatically.
-      </p>
-
-      <h3>Example Answer</h3>
-
-      <div style={styles.exampleCard}>
-        <GermanText speed={audioSpeed}>
-          {lesson.writing.model}
-        </GermanText>
-
-        <div style={styles.audioControls}>
-          <A2AudioButton
-            text={lesson.writing.model}
-            speed={0.85}
-            label="Normal Speed"
-          />
-
-          <A2AudioButton
-            text={lesson.writing.model}
-            speed={0.65}
-            label="Slow Speed"
-          />
-        </div>
-      </div>
-    </div>
-  );
-
-  const renderQuiz = () => (
-    <div style={styles.card}>
-      <h2>📝 Lesson Quiz</h2>
-
-      <p>Choose the correct answer for each question.</p>
-
-      {lesson.quiz.map((question, index) => (
-        <div key={index} style={styles.questionCard}>
-          <strong>
-            {index + 1}. {question.question}
-          </strong>
-
-          {question.options.map((option, optionIndex) => (
-            <label key={optionIndex} style={styles.option}>
-              <input
-                type="radio"
-                name={`quiz-${index}`}
-                checked={quizAnswers[index] === optionIndex}
-                onChange={() => {
-                  setQuizAnswers(previous => ({
-                    ...previous,
-                    [index]: optionIndex
-                  }));
-
-                  setShowQuizResults(false);
-                }}
-              />
-
-              {option}
-            </label>
-          ))}
-
-          {showQuizResults && (
-            <div>
-              <p style={
-                quizAnswers[index] === question.answer
-                  ? styles.successText
-                  : styles.errorText
-              }>
-                {quizAnswers[index] === question.answer
-                  ? '✓ Correct!'
-                  : `✗ Correct answer: ${question.options[question.answer]}`}
-              </p>
-
-              <small>{question.explanation}</small>
-            </div>
-          )}
-        </div>
-      ))}
-
-      <button
-        type="button"
-        style={styles.primaryButton}
-        onClick={() => setShowQuizResults(true)}
-        disabled={Object.keys(quizAnswers).length !== lesson.quiz.length}
-      >
-        Check My Answers
-      </button>
-
-      {showQuizResults && (
-        <div style={styles.resultCard}>
-          <h3>
-            Your Score: {calculateQuizScore()} / {lesson.quiz.length}
-          </h3>
-
-          <p>
-            {Math.round(
-              (calculateQuizScore() / lesson.quiz.length) * 100
-            ) >= 70
-              ? 'Excellent work! You have passed this lesson quiz.'
-              : 'Keep practising. Review the lesson and try again.'}
-          </p>
-        </div>
-      )}
+      <h2>✍️ Writing practice</h2>
+      <div style={styles.readingBox}><strong>Your writing task</strong><p><GermanText speed={audioSpeed}>{lesson.writing.prompt}</GermanText></p></div>
+      <p>Write your own answer in German. Use complete sentences and connect your ideas where possible. After writing, read your text aloud.</p>
+      <textarea value={writingAnswers[lessonKey] || ''} onChange={event => setWritingAnswers(previous => ({ ...previous, [lessonKey]: event.target.value }))} placeholder="Write your German answer here..." rows={10} style={styles.textarea} />
+      <p style={styles.successText}>✓ Your writing is saved automatically on this device.</p>
+      <h3>Model answer</h3>
+      <p style={styles.muted}>Study the model after making your own attempt. Compare sentence structure and useful expressions; do not simply copy it.</p>
+      <div style={styles.exampleCard}><GermanText speed={audioSpeed}>{lesson.writing.model}</GermanText><div style={styles.audioControls}><A2AudioButton text={lesson.writing.model} speed={0.85} label="Normal speed" /><A2AudioButton text={lesson.writing.model} speed={0.65} label="Slow speed" /></div></div>
     </div>
   );
 
   const renderLessonContent = () => {
     switch (tab) {
-      case 'vocabulary':
-        return renderVocabulary();
-
-      case 'grammar':
-        return renderGrammar();
-
-      case 'dialogue':
-        return renderDialogue();
-
-      case 'reading':
-        return renderReading();
-
-      case 'listening':
-        return renderListening();
-
-      case 'speaking':
-        return renderSpeaking();
-
-      case 'writing':
-        return renderWriting();
-
-      case 'quiz':
-        return renderQuiz();
-
-      default:
-        return renderVocabulary();
+      case 'lesson-guide': return renderLessonGuide();
+      case 'vocabulary': return renderVocabulary();
+      case 'grammar': return renderGrammar();
+      case 'sentence-building': return renderSentenceBuilding();
+      case 'dialogue': return renderDialogue();
+      case 'reading': return renderReading();
+      case 'listening': return renderListening();
+      case 'speaking': return renderSpeaking();
+      case 'writing': return renderWriting();
+      default: return renderLessonGuide();
     }
   };
 
-  /* =======================================================
-     LESSON VIEW
-  ======================================================= */
-
   const renderLesson = () => (
     <div style={styles.page}>
-      <button
-        type="button"
-        style={styles.backButton}
-        onClick={() => setView('section')}
-      >
-        ← Back to Section
-      </button>
-
+      <button type="button" style={styles.backButton} onClick={() => setView('section')}>← Back to Section</button>
       <div style={styles.card}>
-        <p style={styles.muted}>
-          Section {section.id} — Lesson {lessonIndex + 1}
-        </p>
-
+        <p style={styles.muted}>Section {section.id} — Lesson {lessonIndex + 1}</p>
         <h1>{lesson.title}</h1>
-
-        <div style={styles.tabContainer}>
-          {tabs.map(([value, label]) => (
-            <button
-              type="button"
-              key={value}
-              onClick={() => setTab(value)}
-              style={{
-                ...styles.tabButton,
-                ...(tab === value ? styles.activeTab : {})
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <div style={styles.tabContainer}>{tabs.map(([value, label]) => <button type="button" key={value} onClick={() => setTab(value)} style={{ ...styles.tabButton, ...(tab === value ? styles.activeTab : {}) }}>{label}</button>)}</div>
       </div>
-
       {renderLessonContent()}
-
       <div style={styles.navigationRow}>
-        <button
-          type="button"
-          style={styles.secondaryButton}
-          onClick={goToPreviousLesson}
-        >
-          ← Previous
-        </button>
-
-        <button
-          type="button"
-          style={styles.primaryButton}
-          onClick={goToNextLesson}
-        >
-          {lessonIndex === section.lessons.length - 1
-            ? 'Finish Lessons'
-            : 'Complete & Next →'}
-        </button>
+        <button type="button" style={styles.secondaryButton} onClick={goToPreviousLesson}>← Previous</button>
+        <button type="button" style={styles.primaryButton} onClick={goToNextLesson}>{lessonIndex === section.lessons.length - 1 ? 'Finish Section Lessons' : 'Mark Studied & Continue →'}</button>
       </div>
     </div>
   );
-
-  /* =======================================================
-     SECTION ASSESSMENT
-  ======================================================= */
-
-  const renderAssessment = () => {
-    const score = calculateAssessmentScore();
-
-    const percentage = Math.round(
-      (score / assessmentQuestions.length) * 100
-    );
-
-    return (
-      <div style={styles.page}>
-        <button
-          type="button"
-          style={styles.backButton}
-          onClick={() => setView('section')}
-        >
-          ← Back to Section
-        </button>
-
-        <div style={styles.card}>
-          <h1>📝 Section {section.id} Assessment</h1>
-
-          <p>{section.title}</p>
-
-          <p>
-            Answer all questions. You need at least 70% to pass.
-          </p>
-
-          {assessmentQuestions.map((question, index) => (
-            <div key={question.id} style={styles.questionCard}>
-              <strong>
-                {index + 1}. {question.question}
-              </strong>
-
-              {question.options.map((option, optionIndex) => (
-                <label key={optionIndex} style={styles.option}>
-                  <input
-                    type="radio"
-                    name={`assessment-${question.id}`}
-                    checked={assessmentAnswers[question.id] === optionIndex}
-                    onChange={() => {
-                      setAssessmentAnswers(previous => ({
-                        ...previous,
-                        [question.id]: optionIndex
-                      }));
-
-                      setShowAssessmentResults(false);
-                    }}
-                  />
-
-                  {option}
-                </label>
-              ))}
-
-              {showAssessmentResults && (
-                <p style={
-                  assessmentAnswers[question.id] === question.answer
-                    ? styles.successText
-                    : styles.errorText
-                }>
-                  {assessmentAnswers[question.id] === question.answer
-                    ? '✓ Correct'
-                    : `✗ Correct answer: ${question.options[question.answer]}`}
-                </p>
-              )}
-            </div>
-          ))}
-
-          {!showAssessmentResults && (
-            <button
-              type="button"
-              style={styles.assessmentButton}
-              disabled={
-                Object.keys(assessmentAnswers).length !== assessmentQuestions.length
-              }
-              onClick={finishAssessment}
-            >
-              Submit Assessment
-            </button>
-          )}
-
-          {showAssessmentResults && (
-            <div style={styles.resultCard}>
-              <h2>Your Result</h2>
-
-              <h1>{percentage}%</h1>
-
-              <p>
-                {score} out of {assessmentQuestions.length} correct answers.
-              </p>
-
-              {percentage >= 70 ? (
-                <p style={styles.successText}>
-                  🎉 Congratulations! You passed this section.
-                </p>
-              ) : (
-                <p style={styles.errorText}>
-                  You need 70% to pass. Review your lessons and try again.
-                </p>
-              )}
-
-              <button
-                type="button"
-                style={styles.primaryButton}
-                onClick={() => setView('section')}
-              >
-                Return to Section
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
-
-  /* =======================================================
-     MAIN RENDER
-  ======================================================= */
 
   return (
     <div style={styles.course}>
       {view === 'overview' && renderOverview()}
       {view === 'section' && renderSection()}
-      {view === 'lesson' && renderLesson()}
-      {view === 'assessment' && renderAssessment()}
+      {view === 'lesson' && lesson && renderLesson()}
     </div>
   );
 }
@@ -2747,17 +2156,6 @@ const styles = {
     cursor: 'pointer'
   },
 
-  assessmentButton: {
-    background: '#102a43',
-    color: '#ffffff',
-    border: 'none',
-    borderRadius: '8px',
-    padding: '13px 20px',
-    cursor: 'pointer',
-    fontWeight: '600',
-    marginTop: '20px'
-  },
-
   backButton: {
     background: 'transparent',
     color: '#087f8c',
@@ -2864,14 +2262,6 @@ const styles = {
     margin: '14px 0'
   },
 
-  option: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    padding: '9px 5px',
-    cursor: 'pointer'
-  },
-
   textarea: {
     width: '100%',
     boxSizing: 'border-box',
@@ -2900,21 +2290,8 @@ const styles = {
     flexWrap: 'wrap'
   },
 
-  resultCard: {
-    background: '#f0fdfa',
-    border: '1px solid #99d9d4',
-    borderRadius: '12px',
-    padding: '20px',
-    marginTop: '20px'
-  },
-
   successText: {
     color: '#15803d',
-    fontWeight: '600'
-  },
-
-  errorText: {
-    color: '#dc2626',
     fontWeight: '600'
   },
 

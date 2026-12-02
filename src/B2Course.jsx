@@ -4,7 +4,7 @@ import './App.css';
 /* =========================================================
    DEUTSCHBRIDGE — B2 GERMAN COURSE
    8 SECTIONS | 16 LESSONS
-   Goethe B2 Preparation
+   Learning-focused Goethe B2 preparation
 ========================================================= */
 
 const courseSections = [
@@ -29,16 +29,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Passive Voice with Modal Verbs',
-          explanation: 'In B2 German, the passive voice is often combined with modal verbs to describe duties, possibilities and obligations.',
+          explanation: 'At B2 level, passive constructions with modal verbs are essential for discussing responsibilities, obligations and possibilities. They allow you to focus on an action rather than the person performing it.',
           rules: [
-            'Modal verb is conjugated in the sentence.',
-            'The past participle comes before werden.',
-            'The infinitive werden appears at the end.'
+            'The modal verb is conjugated and occupies the normal verb position.',
+            'The main verb appears as a past participle.',
+            'Werden appears as an infinitive at the end of the sentence.',
+            'The basic structure is: subject + modal verb + past participle + werden.',
+            'In subordinate clauses, the conjugated modal verb moves to the end.'
           ],
           examples: [
             'Soziale Probleme müssen gemeinsam gelöst werden.',
             'Benachteiligte Menschen sollten besser unterstützt werden.',
-            'Neue Lösungen können entwickelt werden.'
+            'Neue Lösungen können entwickelt werden.',
+            'Es muss mehr für die Gleichberechtigung getan werden.',
+            'Die Ursachen sozialer Probleme müssen untersucht werden.'
           ]
         },
         dialogue: [
@@ -62,26 +66,7 @@ const courseSections = [
           'Wie können junge Menschen gesellschaftliche Verantwortung übernehmen?',
           'Sollte freiwilliges Engagement stärker gefördert werden? Begründen Sie Ihre Meinung.'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag zum Thema: Jeder Mensch sollte Verantwortung für die Gesellschaft übernehmen. Äußern Sie Ihre Meinung, nennen Sie Beispiele und schlagen Sie Lösungen vor.',
-        questions: [
-          {
-            q: 'Was bedeutet Chancengleichheit?',
-            options: ['Gleiche Möglichkeiten für alle', 'Mehr Freizeit', 'Weniger Verantwortung', 'Höhere Preise'],
-            answer: 0,
-            explanation: 'Chancengleichheit bedeutet, dass alle Menschen vergleichbare Möglichkeiten erhalten.'
-          },
-          {
-            q: 'Welche Form ist Passiv mit Modalverb?',
-            options: [
-              'Die Probleme lösen sich.',
-              'Die Probleme müssen gelöst werden.',
-              'Die Probleme haben gelöst.',
-              'Die Probleme werden lösen.'
-            ],
-            answer: 1,
-            explanation: 'The correct structure is modal verb + past participle + werden.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag zum Thema: Jeder Mensch sollte Verantwortung für die Gesellschaft übernehmen. Äußern Sie Ihre Meinung, nennen Sie Beispiele und schlagen Sie Lösungen vor.'
       },
       {
         title: 'Living Together in a Diverse Society',
@@ -98,16 +83,19 @@ const courseSections = [
         ],
         grammar: {
           title: 'Concessive Clauses with obwohl and dennoch',
-          explanation: 'Obwohl introduces a contrast and sends the conjugated verb to the end. Dennoch connects contrasting main clauses.',
+          explanation: 'Concessive structures express a contrast between two situations. They are particularly useful in B2 discussions because they help you recognise opposing arguments and express complex ideas.',
           rules: [
-            'Obwohl + subject + ... + verb at the end.',
-            'Dennoch is followed by the conjugated verb in position two.',
-            'The two structures express an unexpected contrast.'
+            'Obwohl introduces a subordinate clause and sends the conjugated verb to the end.',
+            'Dennoch connects contrasting statements and is normally followed by the conjugated verb in position two.',
+            'Obwohl can introduce the first or second part of a sentence.',
+            'Dennoch is useful when you want to emphasise that something happens despite a difficulty.'
           ],
           examples: [
             'Obwohl Menschen unterschiedliche Kulturen haben, können sie gut zusammenleben.',
             'Die Integration ist manchmal schwierig. Dennoch lohnt sich die Mühe.',
-            'Obwohl er neu im Land ist, fühlt er sich bereits zugehörig.'
+            'Obwohl er neu im Land ist, fühlt er sich bereits zugehörig.',
+            'Viele Menschen haben Vorurteile. Dennoch können persönliche Begegnungen diese verändern.',
+            'Obwohl es kulturelle Unterschiede gibt, verbindet uns vieles.'
           ]
         },
         dialogue: [
@@ -131,26 +119,7 @@ const courseSections = [
           'Welche Herausforderungen können bei der Integration entstehen?',
           'Wie kann man Vorurteile abbauen?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag über kulturelle Vielfalt. Erklären Sie Vorteile und Herausforderungen und beschreiben Sie, wie Menschen besser zusammenleben können.',
-        questions: [
-          {
-            q: 'Was bedeutet Vielfalt?',
-            options: ['Unterschiedlichkeit', 'Einsamkeit', 'Arbeitslosigkeit', 'Abhängigkeit'],
-            answer: 0,
-            explanation: 'Vielfalt beschreibt das Vorhandensein unterschiedlicher Eigenschaften und Hintergründe.'
-          },
-          {
-            q: 'Welcher Satz ist richtig?',
-            options: [
-              'Obwohl er ist müde, arbeitet er.',
-              'Obwohl er müde ist, arbeitet er.',
-              'Obwohl er müde, ist arbeitet er.',
-              'Obwohl müde er ist, arbeitet er.'
-            ],
-            answer: 1,
-            explanation: 'In an obwohl subordinate clause, the conjugated verb goes to the end.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag über kulturelle Vielfalt. Erklären Sie Vorteile und Herausforderungen und beschreiben Sie, wie Menschen besser zusammenleben können.'
       }
     ]
   },
@@ -175,16 +144,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Extended Relative Clauses',
-          explanation: 'Relative clauses provide additional information about a person, object or situation. At B2, they can include prepositions and genitive forms.',
+          explanation: 'Relative clauses provide additional information about a noun. At B2 level, you should be comfortable using relative pronouns with prepositions, different grammatical cases and genitive forms.',
           rules: [
-            'The relative pronoun agrees in gender and number with its noun.',
-            'The relative pronoun takes its case from its role in the relative clause.',
-            'The conjugated verb goes to the end.'
+            'The relative pronoun agrees in gender and number with the noun it refers to.',
+            'Its grammatical case depends on its function inside the relative clause.',
+            'The conjugated verb moves to the end of the relative clause.',
+            'A preposition appears directly before the relative pronoun.',
+            'Dessen and deren express possession in relative clauses.'
           ],
           examples: [
             'Die Mitarbeiter, die im Homeoffice arbeiten, sparen Zeit.',
             'Das Unternehmen, bei dem ich arbeite, bietet Weiterbildung an.',
-            'Der Kollege, dessen Projekt erfolgreich war, wurde befördert.'
+            'Der Kollege, dessen Projekt erfolgreich war, wurde befördert.',
+            'Die Abteilung, in der ich tätig bin, wächst schnell.',
+            'Die Mitarbeiterin, mit der ich gesprochen habe, war sehr freundlich.'
           ]
         },
         dialogue: [
@@ -208,26 +181,7 @@ const courseSections = [
           'Welche Vor- und Nachteile hat Homeoffice?',
           'Wie wichtig ist Weiterbildung für die berufliche Zukunft?'
         ],
-        writing: 'Schreiben Sie eine formelle E-Mail an Ihren Arbeitgeber. Bitten Sie um die Möglichkeit, teilweise im Homeoffice zu arbeiten, und begründen Sie Ihren Wunsch.',
-        questions: [
-          {
-            q: 'Was bedeutet Weiterbildung?',
-            options: ['Neue berufliche Kenntnisse erwerben', 'Den Arbeitsplatz verlassen', 'Weniger arbeiten', 'Einen Urlaub machen'],
-            answer: 0,
-            explanation: 'Weiterbildung bedeutet, zusätzliche Kenntnisse und Fähigkeiten zu erwerben.'
-          },
-          {
-            q: 'Welcher Satz enthält einen korrekten Relativsatz?',
-            options: [
-              'Das Unternehmen, bei dem ich arbeite, ist international.',
-              'Das Unternehmen, bei ich arbeite, ist international.',
-              'Das Unternehmen, bei dem arbeite ich, ist international.',
-              'Das Unternehmen, bei ich dem arbeite, ist international.'
-            ],
-            answer: 0,
-            explanation: 'The preposition bei requires the dative relative pronoun dem.'
-          }
-        ]
+        writing: 'Schreiben Sie eine formelle E-Mail an Ihren Arbeitgeber. Bitten Sie um die Möglichkeit, teilweise im Homeoffice zu arbeiten, und begründen Sie Ihren Wunsch.'
       },
       {
         title: 'Professional Communication and Conflict',
@@ -244,16 +198,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Indirect Speech with Konjunktiv I',
-          explanation: 'Konjunktiv I is frequently used in formal German to report what someone else has said without presenting it as your own statement.',
+          explanation: 'Konjunktiv I is frequently used in formal German to report what someone else has said. It is common in journalism, professional communication and formal reports.',
           rules: [
-            'Use Konjunktiv I forms in reported speech.',
-            'The verb usually remains in second position in a main clause.',
+            'Use Konjunktiv I to report another person’s statement.',
+            'The conjugated verb normally remains in second position in a main clause.',
+            'Sein becomes sei in the third-person singular.',
+            'Haben becomes habe in the third-person singular.',
             'If Konjunktiv I is identical to the indicative form, Konjunktiv II may be used for clarity.'
           ],
           examples: [
             'Der Geschäftsführer sagt, das Unternehmen sei erfolgreich.',
             'Die Mitarbeiterin erklärt, sie habe einen Vorschlag.',
-            'Er berichtet, die Besprechung finde morgen statt.'
+            'Er berichtet, die Besprechung finde morgen statt.',
+            'Die Sprecherin betont, die Zusammenarbeit sei besonders wichtig.',
+            'Der Bericht zeigt, die Situation habe sich verbessert.'
           ]
         },
         dialogue: [
@@ -276,21 +234,7 @@ const courseSections = [
           'Warum ist konstruktives Feedback wichtig?',
           'Beschreiben Sie eine Situation, in der ein Kompromiss notwendig war.'
         ],
-        writing: 'Schreiben Sie eine formelle Beschwerde an die Personalabteilung. Beschreiben Sie ein Problem bei der Zusammenarbeit und schlagen Sie eine Lösung vor.',
-        questions: [
-          {
-            q: 'Was ist ein Kompromiss?',
-            options: ['Eine gemeinsame Lösung', 'Eine Kündigung', 'Eine Bestrafung', 'Eine neue Arbeitsstelle'],
-            answer: 0,
-            explanation: 'Ein Kompromiss ist eine Lösung, bei der mehrere Seiten Zugeständnisse machen.'
-          },
-          {
-            q: 'Welche Form ist Konjunktiv I?',
-            options: ['Er sei zufrieden.', 'Er ist zufrieden.', 'Er war zufrieden.', 'Er wäre zufrieden.'],
-            answer: 0,
-            explanation: 'Sei is the Konjunktiv I form of sein.'
-          }
-        ]
+        writing: 'Schreiben Sie eine formelle Beschwerde an die Personalabteilung. Beschreiben Sie ein Problem bei der Zusammenarbeit und schlagen Sie eine Lösung vor.'
       }
     ]
   },
@@ -315,16 +259,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Nominalisation',
-          explanation: 'German often uses nouns instead of verbs or adjectives to create a more formal and concise style.',
+          explanation: 'Nominalisation is the process of turning verbs and adjectives into nouns. It is especially common in formal, academic and professional German. Learning to use it makes your writing more precise and sophisticated.',
           rules: [
-            'Verbs can become nouns: lernen becomes das Lernen.',
-            'Adjectives can be nominalised: wichtig becomes das Wichtige.',
-            'Nominalisation is common in formal and academic German.'
+            'Infinitives can become nouns by using a capital letter and the article das.',
+            'Lernen becomes das Lernen.',
+            'Adjectives can also become nouns, for example wichtig becomes das Wichtige.',
+            'Nominalised verbs are often used with prepositions such as beim, zum and nach dem.',
+            'Formal German often prefers nominal expressions over long verb constructions.'
           ],
           examples: [
             'Regelmäßiges Lernen verbessert die Sprachkenntnisse.',
             'Beim Erlernen einer Sprache ist Geduld wichtig.',
-            'Das selbstständige Arbeiten fördert die Eigeninitiative.'
+            'Das selbstständige Arbeiten fördert die Eigeninitiative.',
+            'Durch regelmäßiges Üben kann man bessere Ergebnisse erzielen.',
+            'Die Entwicklung neuer Kompetenzen ist für die berufliche Zukunft entscheidend.'
           ]
         },
         dialogue: [
@@ -347,21 +295,7 @@ const courseSections = [
           'Welche Lernmethoden bevorzugen Sie?',
           'Sollte Weiterbildung vom Arbeitgeber finanziert werden?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag darüber, warum lebenslanges Lernen wichtig ist. Nennen Sie persönliche Erfahrungen und konkrete Beispiele.',
-        questions: [
-          {
-            q: 'Was bedeutet Fachkenntnisse?',
-            options: ['Spezifisches Wissen in einem Bereich', 'Allgemeine Freizeitaktivitäten', 'Private Meinungen', 'Körperliche Stärke'],
-            answer: 0,
-            explanation: 'Fachkenntnisse sind Kenntnisse, die man in einem bestimmten Fachgebiet besitzt.'
-          },
-          {
-            q: 'Welche Form ist eine Nominalisierung?',
-            options: ['das Lernen', 'lernen wir', 'gelernt haben', 'lerne schnell'],
-            answer: 0,
-            explanation: 'Das Lernen is a noun formed from the verb lernen.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag darüber, warum lebenslanges Lernen wichtig ist. Nennen Sie persönliche Erfahrungen und konkrete Beispiele.'
       },
       {
         title: 'Digital Education',
@@ -378,16 +312,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Infinitive Clauses with um ... zu and ohne ... zu',
-          explanation: 'These structures express purpose or the absence of an accompanying action.',
+          explanation: 'Infinitive clauses allow you to express purpose and accompanying circumstances. They help make B2 sentences more natural and concise.',
           rules: [
-            'Um ... zu expresses purpose.',
-            'Ohne ... zu expresses an action that happens without another action.',
-            'The subject is generally the same in both parts.'
+            'Um ... zu expresses the purpose of an action.',
+            'Ohne ... zu describes an action that takes place without another expected action.',
+            'The subject is generally the same in both parts.',
+            'The infinitive with zu appears at the end of the infinitive clause.',
+            'When the subjects are different, a clause with damit is usually needed instead of um ... zu.'
           ],
           examples: [
             'Viele Menschen nutzen Lernplattformen, um neue Fähigkeiten zu erwerben.',
             'Man kann online lernen, ohne täglich zur Schule zu gehen.',
-            'Er wiederholt den Stoff, um sich auf die Prüfung vorzubereiten.'
+            'Er wiederholt den Stoff, um sich auf die Prüfung vorzubereiten.',
+            'Sie arbeitet regelmäßig, um ihre Kenntnisse zu verbessern.',
+            'Viele Menschen nutzen digitale Medien, ohne ihre Quellen zu überprüfen.'
           ]
         },
         dialogue: [
@@ -411,26 +349,7 @@ const courseSections = [
           'Welche Probleme können beim Fernunterricht auftreten?',
           'Sollten Schulen mehr digitale Lernmittel einsetzen?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag zum Thema digitales Lernen. Vergleichen Sie Online-Unterricht mit traditionellem Unterricht.',
-        questions: [
-          {
-            q: 'Was bedeutet Medienkompetenz?',
-            options: ['Medien kritisch und sinnvoll nutzen können', 'Viele Geräte besitzen', 'Lange im Internet bleiben', 'Nachrichten vermeiden'],
-            answer: 0,
-            explanation: 'Medienkompetenz umfasst den kritischen und verantwortungsvollen Umgang mit Medien.'
-          },
-          {
-            q: 'Welcher Satz drückt einen Zweck aus?',
-            options: [
-              'Ich lerne, um die Prüfung zu bestehen.',
-              'Ich lerne, ohne die Prüfung zu bestehen.',
-              'Ich lerne, obwohl die Prüfung.',
-              'Ich lerne, weil die Prüfung bestehen.'
-            ],
-            answer: 0,
-            explanation: 'Um ... zu expresses the purpose of an action.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag zum Thema digitales Lernen. Vergleichen Sie Online-Unterricht mit traditionellem Unterricht.'
       }
     ]
   },
@@ -455,16 +374,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Conditional Clauses with falls and sofern',
-          explanation: 'Falls and sofern introduce conditions. The conjugated verb goes to the end of the subordinate clause.',
+          explanation: 'Falls and sofern introduce conditions. They are useful when discussing possible situations, consequences and requirements.',
           rules: [
             'Falls means if or in case.',
-            'Sofern means provided that.',
-            'The subordinate clause can come first or second.'
+            'Sofern means provided that and is somewhat more formal.',
+            'The conjugated verb goes to the end of the subordinate clause.',
+            'If the subordinate clause comes first, the main clause begins with its conjugated verb.',
+            'Sofern is often used in formal discussions and written German.'
           ],
           examples: [
             'Falls die Temperaturen weiter steigen, müssen wir handeln.',
             'Sofern alle mitmachen, können wir viel erreichen.',
-            'Wir können Energie sparen, sofern wir bewusster handeln.'
+            'Wir können Energie sparen, sofern wir bewusster handeln.',
+            'Falls Unternehmen nachhaltiger produzieren, können Emissionen reduziert werden.',
+            'Sofern die Regierung investiert, kann die Energiewende beschleunigt werden.'
           ]
         },
         dialogue: [
@@ -488,26 +411,7 @@ const courseSections = [
           'Wie nachhaltig ist Ihr persönlicher Lebensstil?',
           'Welche Verantwortung tragen Unternehmen beim Umweltschutz?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag über Klimaschutz. Erklären Sie, welche Maßnahmen Einzelpersonen, Unternehmen und Regierungen ergreifen sollten.',
-        questions: [
-          {
-            q: 'Was sind erneuerbare Energien?',
-            options: ['Energiequellen, die sich natürlich erneuern', 'Energie aus Kohle', 'Energie aus Erdöl', 'Energie aus Plastik'],
-            answer: 0,
-            explanation: 'Renewable energy sources are naturally replenished.'
-          },
-          {
-            q: 'Welcher Satz verwendet falls richtig?',
-            options: [
-              'Falls es regnet, bleiben wir zu Hause.',
-              'Falls es regnet, wir bleiben zu Hause.',
-              'Falls regnet es, bleiben wir zu Hause.',
-              'Falls es regnet, zu Hause bleiben wir.'
-            ],
-            answer: 0,
-            explanation: 'The verb goes to the end of the falls clause.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag über Klimaschutz. Erklären Sie, welche Maßnahmen Einzelpersonen, Unternehmen und Regierungen ergreifen sollten.'
       },
       {
         title: 'Sustainable Consumption',
@@ -524,16 +428,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Participial Adjectives',
-          explanation: 'German participles can be used as adjectives to describe nouns more precisely.',
+          explanation: 'German participles can function as adjectives. This allows you to describe people, objects and situations more precisely, particularly in formal written German.',
           rules: [
-            'Participle I often describes an ongoing or active action.',
+            'Participle I is formed using the infinitive plus d and often describes an ongoing or active action.',
             'Participle II often describes a completed action or a resulting state.',
-            'Participial adjectives receive normal adjective endings.'
+            'Participial adjectives receive normal adjective endings.',
+            'The adjective ending depends on gender, case and article.',
+            'These structures are common in formal reports and academic texts.'
           ],
           examples: [
             'Die steigenden Preise beeinflussen das Kaufverhalten.',
             'Wiederverwendete Materialien reduzieren Abfall.',
-            'Die angebotenen Produkte sind besonders langlebig.'
+            'Die angebotenen Produkte sind besonders langlebig.',
+            'Die wachsende Nachfrage nach nachhaltigen Produkten verändert den Markt.',
+            'Die beschädigten Verpackungen müssen ersetzt werden.'
           ]
         },
         dialogue: [
@@ -557,21 +465,7 @@ const courseSections = [
           'Sind nachhaltige Produkte ihren Preis wert?',
           'Sollten Unternehmen gesetzlich zu umweltfreundlicher Verpackung verpflichtet werden?'
         ],
-        writing: 'Schreiben Sie einen Leserbrief über die Wegwerfgesellschaft. Beschreiben Sie das Problem und schlagen Sie konkrete Alternativen vor.',
-        questions: [
-          {
-            q: 'Was bedeutet Kreislaufwirtschaft?',
-            options: ['Materialien möglichst wiederverwenden', 'Produkte schneller wegwerfen', 'Mehr Verpackungen herstellen', 'Ressourcen verschwenden'],
-            answer: 0,
-            explanation: 'A circular economy aims to keep materials and products in use for as long as possible.'
-          },
-          {
-            q: 'Welches Wort ist ein Partizip I als Adjektiv?',
-            options: ['steigend', 'gestiegen', 'steigen', 'stieg'],
-            answer: 0,
-            explanation: 'Steigend is the present participle and can function as an adjective.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Leserbrief über die Wegwerfgesellschaft. Beschreiben Sie das Problem und schlagen Sie konkrete Alternativen vor.'
       }
     ]
   },
@@ -596,16 +490,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Constructions with lassen',
-          explanation: 'Lassen has several meanings, including to let, to have something done and to express possibility.',
+          explanation: 'Lassen is a versatile verb. At B2 level, you should understand how it expresses permission, arranging for something to be done and possibility.',
           rules: [
-            'Lassen + infinitive can mean to let someone do something.',
+            'Lassen + infinitive can mean to let or allow someone to do something.',
             'Sich lassen + infinitive can express possibility.',
-            'Lassen can also describe arranging for a service.'
+            'Lassen can describe arranging for a service to be carried out.',
+            'In the perfect tense, lassen can appear as a double infinitive.',
+            'The meaning depends on the sentence context.'
           ],
           examples: [
             'Viele Aufgaben lassen sich automatisieren.',
             'Die Daten lassen sich schnell verarbeiten.',
-            'Ich lasse meinen Computer überprüfen.'
+            'Ich lasse meinen Computer überprüfen.',
+            'Die Ergebnisse lassen sich nicht eindeutig erklären.',
+            'Man sollte wichtige Entscheidungen nicht allein von Algorithmen treffen lassen.'
           ]
         },
         dialogue: [
@@ -629,21 +527,7 @@ const courseSections = [
           'Welche Risiken entstehen durch Automatisierung?',
           'Sollten Entscheidungen von KI-Systemen immer von Menschen überprüft werden?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag zum Thema künstliche Intelligenz. Beschreiben Sie Chancen, Risiken und Ihre persönliche Meinung.',
-        questions: [
-          {
-            q: 'Was bedeutet Automatisierung?',
-            options: ['Aufgaben werden automatisch ausgeführt', 'Alle Aufgaben werden abgeschafft', 'Menschen arbeiten ohne Technik', 'Daten werden gelöscht'],
-            answer: 0,
-            explanation: 'Automation means processes or tasks are performed automatically.'
-          },
-          {
-            q: 'Was bedeutet „Das Problem lässt sich lösen“?',
-            options: ['Das Problem kann gelöst werden.', 'Das Problem muss ignoriert werden.', 'Das Problem ist bereits verschwunden.', 'Das Problem wird größer.'],
-            answer: 0,
-            explanation: 'Sich lassen + infinitive can express possibility.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag zum Thema künstliche Intelligenz. Beschreiben Sie Chancen, Risiken und Ihre persönliche Meinung.'
       },
       {
         title: 'Media Literacy and Misinformation',
@@ -660,16 +544,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Adversative Connectors',
-          explanation: 'Adversative connectors express contrast between two statements.',
+          explanation: 'Adversative connectors express contrast. They help you compare different perspectives and develop balanced arguments in B2 discussions and essays.',
           rules: [
-            'Während can compare two contrasting situations.',
-            'Wohingegen introduces a contrast.',
-            'Im Gegensatz dazu is a formal phrase used to highlight differences.'
+            'Während can introduce a subordinate clause comparing two contrasting situations.',
+            'Wohingegen introduces a contrast between two statements.',
+            'Im Gegensatz dazu is a formal expression used to highlight differences.',
+            'Allerdings and hingegen are useful for introducing contrasting information.',
+            'Pay attention to word order when using subordinate conjunctions.'
           ],
           examples: [
             'Während manche Menschen Nachrichten online lesen, bevorzugen andere Zeitungen.',
             'Einige Quellen sind zuverlässig, wohingegen andere irreführend sein können.',
-            'Viele teilen Informationen sofort. Im Gegensatz dazu überprüfen andere zuerst die Quelle.'
+            'Viele teilen Informationen sofort. Im Gegensatz dazu überprüfen andere zuerst die Quelle.',
+            'Soziale Medien verbreiten Informationen schnell, allerdings sind nicht alle Inhalte zuverlässig.',
+            'Während die einen Vorteile sehen, warnen andere vor möglichen Risiken.'
           ]
         },
         dialogue: [
@@ -692,21 +580,7 @@ const courseSections = [
           'Welche Verantwortung haben Nutzer beim Teilen von Nachrichten?',
           'Sollte die Verbreitung von Falschinformationen stärker reguliert werden?'
         ],
-        writing: 'Schreiben Sie einen Leserbrief über Desinformation in sozialen Medien. Erläutern Sie die Folgen und schlagen Sie Gegenmaßnahmen vor.',
-        questions: [
-          {
-            q: 'Was bedeutet Glaubwürdigkeit?',
-            options: ['Vertrauenswürdigkeit', 'Geschwindigkeit', 'Beliebtheit', 'Lautstärke'],
-            answer: 0,
-            explanation: 'Glaubwürdigkeit describes how trustworthy something or someone is.'
-          },
-          {
-            q: 'Welcher Ausdruck zeigt einen Gegensatz?',
-            options: ['Im Gegensatz dazu', 'Aus diesem Grund', 'Darüber hinaus', 'Zum Beispiel'],
-            answer: 0,
-            explanation: 'Im Gegensatz dazu introduces a contrast.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Leserbrief über Desinformation in sozialen Medien. Erläutern Sie die Folgen und schlagen Sie Gegenmaßnahmen vor.'
       }
     ]
   },
@@ -730,17 +604,21 @@ const courseSections = [
           ['die Lebensqualität', 'quality of life']
         ],
         grammar: {
-          title: 'Subjunctive II for Suggestions and Hypothetical Situations',
-          explanation: 'Konjunktiv II is used to make polite suggestions, express wishes and describe hypothetical situations.',
+          title: 'Konjunktiv II for Suggestions and Hypothetical Situations',
+          explanation: 'Konjunktiv II is used to express hypothetical situations, wishes and polite suggestions. It is especially important when discussing possible improvements and proposing solutions.',
           rules: [
-            'Könnte, sollte and müsste are common forms.',
+            'Könnte, sollte and müsste are common forms for suggestions.',
             'Würde + infinitive is used for many hypothetical statements.',
-            'Konjunktiv II makes suggestions sound more polite.'
+            'Konjunktiv II makes suggestions sound more polite.',
+            'Wenn can introduce a hypothetical condition.',
+            'The conjugated verb moves to the end of a wenn clause.'
           ],
           examples: [
             'Die Regierung könnte mehr in die Gesundheitsversorgung investieren.',
             'Man sollte regelmäßige Vorsorgeuntersuchungen anbieten.',
-            'Wenn es mehr Sportangebote gäbe, wären viele Menschen aktiver.'
+            'Wenn es mehr Sportangebote gäbe, wären viele Menschen aktiver.',
+            'Die medizinische Versorgung müsste verbessert werden.',
+            'Es wäre sinnvoll, mehr Informationen über Prävention bereitzustellen.'
           ]
         },
         dialogue: [
@@ -764,21 +642,7 @@ const courseSections = [
           'Sollte medizinische Vorsorge kostenlos sein?',
           'Wie kann man gesundheitliche Ungleichheiten reduzieren?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag über die Bedeutung von Gesundheitsvorsorge. Nennen Sie Beispiele und formulieren Sie Verbesserungsvorschläge.',
-        questions: [
-          {
-            q: 'Was bedeutet Prävention?',
-            options: ['Vorbeugung', 'Behandlung nach einer Verletzung', 'Beschwerde', 'Entlassung'],
-            answer: 0,
-            explanation: 'Prävention means taking action to prevent problems or illness.'
-          },
-          {
-            q: 'Welche Form drückt einen höflichen Vorschlag aus?',
-            options: ['Man könnte mehr investieren.', 'Man investiert mehr.', 'Man investierte gestern.', 'Man hat investiert.'],
-            answer: 0,
-            explanation: 'Könnte is a Konjunktiv II form used for suggestions.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag über die Bedeutung von Gesundheitsvorsorge. Nennen Sie Beispiele und formulieren Sie Verbesserungsvorschläge.'
       },
       {
         title: 'Work-Life Balance',
@@ -795,16 +659,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Double Infinitive Constructions',
-          explanation: 'Some German perfect-tense constructions use two infinitives instead of a past participle, especially with modal verbs.',
+          explanation: 'Some German perfect-tense constructions use two infinitives instead of a past participle. This frequently happens when a modal verb is combined with another infinitive.',
           rules: [
             'Use haben with many modal verb constructions.',
             'The main verb and modal verb appear together as infinitives.',
-            'The double infinitive is common in spoken and written German.'
+            'The double infinitive normally appears at the end of the sentence.',
+            'The construction is especially common with müssen, können, sollen, wollen and dürfen.',
+            'Do not use the normal past participle of the modal verb in this structure.'
           ],
           examples: [
             'Ich habe länger arbeiten müssen.',
             'Sie hat früher nach Hause gehen können.',
-            'Wir haben uns besser organisieren sollen.'
+            'Wir haben uns besser organisieren sollen.',
+            'Er hat am Wochenende nicht arbeiten dürfen.',
+            'Die Mitarbeiter haben die Aufgabe rechtzeitig erledigen müssen.'
           ]
         },
         dialogue: [
@@ -828,26 +696,7 @@ const courseSections = [
           'Welche Folgen kann dauerhafter Stress haben?',
           'Welche Verantwortung haben Arbeitgeber für das Wohlbefinden ihrer Mitarbeiter?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag darüber, wie man Beruf und Privatleben besser vereinbaren kann.',
-        questions: [
-          {
-            q: 'Was bedeutet Erschöpfung?',
-            options: ['Starke Müdigkeit und fehlende Energie', 'Große Begeisterung', 'Mehr Freizeit', 'Beruflicher Erfolg'],
-            answer: 0,
-            explanation: 'Erschöpfung describes a state of extreme tiredness or exhaustion.'
-          },
-          {
-            q: 'Welcher Satz enthält einen Doppelinfinitiv?',
-            options: [
-              'Ich habe arbeiten müssen.',
-              'Ich habe gearbeitet.',
-              'Ich muss arbeiten.',
-              'Ich arbeitete gestern.'
-            ],
-            answer: 0,
-            explanation: 'Arbeiten müssen forms a double infinitive construction in the perfect tense.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag darüber, wie man Beruf und Privatleben besser vereinbaren kann.'
       }
     ]
   },
@@ -872,16 +721,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Complex Connectors: indem, dadurch dass and sodass',
-          explanation: 'These connectors describe methods, causes and consequences.',
+          explanation: 'These connectors help you explain how something happens, why it happens and what consequences follow. They are useful for building clear and logically connected B2 arguments.',
           rules: [
-            'Indem explains how something is achieved.',
-            'Dadurch, dass explains the means or cause.',
-            'Sodass introduces a consequence.'
+            'Indem explains the method or way in which something is achieved.',
+            'Dadurch, dass explains the means or cause of an action.',
+            'Sodass introduces a consequence.',
+            'Indem and dadurch, dass introduce subordinate clauses.',
+            'The conjugated verb moves to the end of these subordinate clauses.'
           ],
           examples: [
             'Unternehmen sparen Kosten, indem sie Prozesse digitalisieren.',
             'Dadurch, dass Länder zusammenarbeiten, können Probleme gelöst werden.',
-            'Die Nachfrage ist gestiegen, sodass mehr Produkte hergestellt werden.'
+            'Die Nachfrage ist gestiegen, sodass mehr Produkte hergestellt werden.',
+            'Man kann seine Sprachkenntnisse verbessern, indem man regelmäßig kommuniziert.',
+            'Die Produktionskosten sind gesunken, sodass die Preise reduziert werden konnten.'
           ]
         },
         dialogue: [
@@ -905,26 +758,7 @@ const courseSections = [
           'Welche Risiken entstehen durch internationale Abhängigkeiten?',
           'Sollten Länder stärker auf regionale Produktion setzen?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag über die Auswirkungen der Globalisierung auf die Wirtschaft und den Arbeitsmarkt.',
-        questions: [
-          {
-            q: 'Was ist eine Lieferkette?',
-            options: ['Der Weg eines Produkts vom Hersteller zum Kunden', 'Ein Vertrag für Arbeitnehmer', 'Eine Steuererklärung', 'Eine Werbekampagne'],
-            answer: 0,
-            explanation: 'A supply chain describes the stages involved in producing and delivering a product.'
-          },
-          {
-            q: 'Welcher Satz drückt eine Folge aus?',
-            options: [
-              'Die Kosten stiegen, sodass das Unternehmen sparen musste.',
-              'Die Kosten stiegen, indem das Unternehmen sparen musste.',
-              'Die Kosten stiegen, obwohl das Unternehmen sparen musste.',
-              'Die Kosten stiegen, während das Unternehmen sparen musste.'
-            ],
-            answer: 0,
-            explanation: 'Sodass introduces a consequence.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag über die Auswirkungen der Globalisierung auf die Wirtschaft und den Arbeitsmarkt.'
       },
       {
         title: 'Entrepreneurship and Innovation',
@@ -941,16 +775,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Advanced Passive Structures',
-          explanation: 'Formal German often uses passive constructions with modal verbs and different tenses to describe processes and responsibilities.',
+          explanation: 'Passive constructions are common in formal and professional German because they focus on processes, results and responsibilities rather than the person performing an action.',
           rules: [
-            'Present passive: wird + past participle.',
-            'Perfect passive: ist + past participle + worden.',
-            'Passive with modal verbs: modal verb + past participle + werden.'
+            'Present passive: werden + past participle.',
+            'Perfect passive: sein + past participle + worden.',
+            'Passive with modal verbs: modal verb + past participle + werden.',
+            'The passive is particularly common in reports, instructions and formal business communication.',
+            'Use the passive when the action is more important than the person responsible.'
           ],
           examples: [
             'Ein neues Geschäftsmodell wird entwickelt.',
             'Die Finanzierung ist bereits organisiert worden.',
-            'Die Marktanalyse muss sorgfältig durchgeführt werden.'
+            'Die Marktanalyse muss sorgfältig durchgeführt werden.',
+            'Die Ergebnisse werden nächste Woche veröffentlicht.',
+            'Die neuen Arbeitsplätze sind bereits geschaffen worden.'
           ]
         },
         dialogue: [
@@ -974,26 +812,7 @@ const courseSections = [
           'Warum scheitern manche Unternehmensgründungen?',
           'Sollte der Staat junge Unternehmen stärker unterstützen?'
         ],
-        writing: 'Schreiben Sie eine formelle E-Mail an eine Bank, in der Sie Ihre Geschäftsidee vorstellen und Informationen über Finanzierungsmöglichkeiten erfragen.',
-        questions: [
-          {
-            q: 'Was ist ein Geschäftsmodell?',
-            options: ['Die Beschreibung, wie ein Unternehmen Werte schafft und Einnahmen erzielt', 'Ein Arbeitsvertrag', 'Eine Steuerbescheinigung', 'Ein Werbeplakat'],
-            answer: 0,
-            explanation: 'A business model explains how a company operates and generates value and revenue.'
-          },
-          {
-            q: 'Welcher Satz steht im Perfekt Passiv?',
-            options: [
-              'Die Finanzierung ist organisiert worden.',
-              'Die Finanzierung wird organisiert.',
-              'Die Finanzierung organisiert sich.',
-              'Die Finanzierung hat organisiert.'
-            ],
-            answer: 0,
-            explanation: 'The perfect passive is formed with ist + past participle + worden.'
-          }
-        ]
+        writing: 'Schreiben Sie eine formelle E-Mail an eine Bank, in der Sie Ihre Geschäftsidee vorstellen und Informationen über Finanzierungsmöglichkeiten erfragen.'
       }
     ]
   },
@@ -1018,16 +837,20 @@ const courseSections = [
         ],
         grammar: {
           title: 'Advanced Concessive Structures',
-          explanation: 'Advanced German uses several expressions to show that something happens despite an obstacle or contrary expectation.',
+          explanation: 'Advanced German uses several expressions to show that something happens despite an obstacle or contrary expectation. These structures help you create more nuanced and sophisticated arguments.',
           rules: [
             'Trotz + genitive expresses despite.',
             'Ungeachtet + genitive is a formal alternative.',
-            'Selbst wenn introduces a hypothetical concession.'
+            'Selbst wenn introduces a hypothetical concession.',
+            'Obwohl introduces a subordinate clause with the verb at the end.',
+            'Trotzdem and dennoch can connect contrasting main clauses.'
           ],
           examples: [
             'Trotz unterschiedlicher Wertvorstellungen können Menschen zusammenarbeiten.',
             'Ungeachtet der Schwierigkeiten blieb sie optimistisch.',
-            'Selbst wenn wir unterschiedlicher Meinung sind, sollten wir respektvoll bleiben.'
+            'Selbst wenn wir unterschiedlicher Meinung sind, sollten wir respektvoll bleiben.',
+            'Obwohl die Situation schwierig war, fanden sie eine gemeinsame Lösung.',
+            'Die Aufgabe war kompliziert. Dennoch konnten wir sie erfolgreich abschließen.'
           ]
         },
         dialogue: [
@@ -1051,21 +874,7 @@ const courseSections = [
           'Kann man sich mehreren Kulturen zugehörig fühlen?',
           'Warum ist interkulturelle Kommunikation wichtig?'
         ],
-        writing: 'Schreiben Sie einen Forumsbeitrag darüber, wie kulturelle Erfahrungen die persönliche Entwicklung beeinflussen.',
-        questions: [
-          {
-            q: 'Was bedeutet Weltanschauung?',
-            options: ['Die persönliche Sicht auf die Welt', 'Eine Reise um die Welt', 'Eine politische Wahl', 'Eine wissenschaftliche Prüfung'],
-            answer: 0,
-            explanation: 'Weltanschauung means a person’s general outlook or worldview.'
-          },
-          {
-            q: 'Welche Präposition verlangt hier den Genitiv?',
-            options: ['Trotz', 'Mit', 'Bei', 'Zu'],
-            answer: 0,
-            explanation: 'Trotz is traditionally used with the genitive.'
-          }
-        ]
+        writing: 'Schreiben Sie einen Forumsbeitrag darüber, wie kulturelle Erfahrungen die persönliche Entwicklung beeinflussen.'
       },
       {
         title: 'Goethe B2 Examination Strategies',
@@ -1082,18 +891,21 @@ const courseSections = [
         ],
         grammar: {
           title: 'Advanced Argumentation and Linking Expressions',
-          explanation: 'B2 communication requires clear arguments, logical connections and appropriate formal language.',
+          explanation: 'B2 communication requires clear arguments, logical connections and appropriate formal language. Linking expressions help you organise ideas, compare viewpoints and reach convincing conclusions.',
           rules: [
-            'Use einerseits ... andererseits to present two sides.',
-            'Use darüber hinaus and zudem to add arguments.',
-            'Use folglich and demzufolge to express consequences.',
-            'Use allerdings and dennoch to introduce contrast.'
+            'Einerseits ... andererseits presents two contrasting sides of an issue.',
+            'Darüber hinaus and zudem introduce additional arguments.',
+            'Folglich and demzufolge express consequences.',
+            'Allerdings and dennoch introduce contrast.',
+            'Aus diesem Grund introduces a reasoned conclusion.',
+            'Insgesamt and abschließend are useful for summarising your position.'
           ],
           examples: [
             'Einerseits bietet die Digitalisierung viele Vorteile, andererseits entstehen neue Risiken.',
             'Darüber hinaus verbessert sie den Zugang zu Informationen.',
             'Folglich müssen digitale Kompetenzen stärker gefördert werden.',
-            'Allerdings sollte man mögliche Nachteile nicht unterschätzen.'
+            'Allerdings sollte man mögliche Nachteile nicht unterschätzen.',
+            'Aus diesem Grund halte ich eine ausgewogene Lösung für sinnvoll.'
           ]
         },
         dialogue: [
@@ -1118,21 +930,7 @@ const courseSections = [
           'Reagieren Sie auf eine andere Meinung und begründen Sie Ihre eigene Position.',
           'Fassen Sie die wichtigsten Argumente eines Textes zusammen.'
         ],
-        writing: 'Schreiben Sie eine strukturierte Stellungnahme zum Thema: Sollten Unternehmen ihren Mitarbeitern mehr Möglichkeiten zum Homeoffice anbieten? Nennen Sie Vorteile, Nachteile und Ihre eigene Meinung.',
-        questions: [
-          {
-            q: 'Welche Fähigkeit gehört zu einer erfolgreichen Argumentation?',
-            options: ['Meinungen begründen und Beispiele nennen', 'Nur kurze Antworten geben', 'Andere Meinungen ignorieren', 'Ausschließlich schwierige Wörter verwenden'],
-            answer: 0,
-            explanation: 'A strong argument includes reasons, examples and a clear position.'
-          },
-          {
-            q: 'Welche Formulierung drückt einen Gegensatz aus?',
-            options: ['Einerseits ... andererseits', 'Darüber hinaus', 'Aus diesem Grund', 'Zum Beispiel'],
-            answer: 0,
-            explanation: 'Einerseits ... andererseits presents contrasting aspects.'
-          }
-        ]
+        writing: 'Schreiben Sie eine strukturierte Stellungnahme zum Thema: Sollten Unternehmen ihren Mitarbeitern mehr Möglichkeiten zum Homeoffice anbieten? Nennen Sie Vorteile, Nachteile und Ihre eigene Meinung.'
       }
     ]
   }
@@ -1140,16 +938,22 @@ const courseSections = [
 
 /* =========================================================
    AUDIO COMPONENT
+   German text-to-speech with voice loading and controls
 ========================================================= */
 
-function AudioButton({ text: speechText }) {
+function AudioButton({ text: speechText, compact = false }) {
+  const [playing, setPlaying] = useState(false);
+
   const speak = () => {
+    if (!speechText || typeof window === 'undefined') return;
+
     if (!('speechSynthesis' in window)) {
       alert('Your browser does not support German audio playback.');
       return;
     }
 
     window.speechSynthesis.cancel();
+    setPlaying(false);
 
     const utterance = new SpeechSynthesisUtterance(speechText);
     utterance.lang = 'de-DE';
@@ -1158,18 +962,53 @@ function AudioButton({ text: speechText }) {
 
     const voices = window.speechSynthesis.getVoices();
     const germanVoice = voices.find(voice =>
-      voice.lang.toLowerCase().startsWith('de')
+      voice.lang?.toLowerCase().startsWith('de')
     );
 
-    if (germanVoice) utterance.voice = germanVoice;
+    if (germanVoice) {
+      utterance.voice = germanVoice;
+    }
+
+    utterance.onstart = () => setPlaying(true);
+    utterance.onend = () => setPlaying(false);
+    utterance.onerror = () => setPlaying(false);
 
     window.speechSynthesis.speak(utterance);
   };
 
   return (
-    <button className="b2-audio" onClick={speak} title="German audio">
-      🔊 Listen
+    <button
+      type="button"
+      className="b2-audio"
+      onClick={speak}
+      title="Listen to German pronunciation"
+      aria-label={`Listen to: ${speechText}`}
+      style={compact ? { padding: '5px 8px', margin: '3px' } : {}}
+    >
+      {playing ? '🔊 Playing...' : '🔊 Listen'}
     </button>
+  );
+}
+
+/* =========================================================
+   GERMAN PASSAGE
+   Every displayed German sentence has its own audio control
+========================================================= */
+
+function GermanPassage({ sentences, style = {} }) {
+  return (
+    <div>
+      {sentences.map((sentence, index) => (
+        <div
+          key={index}
+          className="b2-passage-sentence"
+          style={style}
+        >
+          <span>{sentence}</span>
+          <AudioButton text={sentence} compact />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -1181,25 +1020,42 @@ export default function B2Course() {
   const [activeSection, setActiveSection] = useState(0);
   const [activeLesson, setActiveLesson] = useState(0);
   const [activeTab, setActiveTab] = useState('lesson');
-  const [answers, setAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
+
   const [completedLessons, setCompletedLessons] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('deutschbridge_b2_completed') || '[]');
+      return JSON.parse(
+        localStorage.getItem('deutschbridge_b2_completed') || '[]'
+      );
     } catch {
       return [];
     }
   });
+
   const [completedSections, setCompletedSections] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('deutschbridge_b2_sections') || '[]');
+      return JSON.parse(
+        localStorage.getItem('deutschbridge_b2_sections') || '[]'
+      );
     } catch {
       return [];
     }
   });
+
   const [writing, setWriting] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('deutschbridge_b2_writing') || '{}');
+      return JSON.parse(
+        localStorage.getItem('deutschbridge_b2_writing') || '{}'
+      );
+    } catch {
+      return {};
+    }
+  });
+
+  const [sentencePractice, setSentencePractice] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem('deutschbridge_b2_sentence_practice') || '{}'
+      );
     } catch {
       return {};
     }
@@ -1207,8 +1063,11 @@ export default function B2Course() {
 
   const section = courseSections[activeSection];
   const lesson = section.lessons[activeLesson];
-
   const lessonKey = `${activeSection}-${activeLesson}`;
+
+  /* ---------------------------------------------------------
+     SAVE COURSE DATA
+  --------------------------------------------------------- */
 
   useEffect(() => {
     localStorage.setItem(
@@ -1232,12 +1091,31 @@ export default function B2Course() {
   }, [writing]);
 
   useEffect(() => {
+    localStorage.setItem(
+      'deutschbridge_b2_sentence_practice',
+      JSON.stringify(sentencePractice)
+    );
+  }, [sentencePractice]);
+
+  /* ---------------------------------------------------------
+     CLEAN UP AUDIO
+  --------------------------------------------------------- */
+
+  useEffect(() => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+
     return () => {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
     };
   }, []);
+
+  /* ---------------------------------------------------------
+     COURSE PROGRESS
+  --------------------------------------------------------- */
 
   const totalLessons = courseSections.reduce(
     (total, item) => total + item.lessons.length,
@@ -1248,19 +1126,51 @@ export default function B2Course() {
     (completedLessons.length / totalLessons) * 100
   );
 
+  const sectionProgress = section.lessons.filter(
+    (_, index) => completedLessons.includes(`${activeSection}-${index}`)
+  ).length;
+
+  /* ---------------------------------------------------------
+     LESSON COMPLETION
+  --------------------------------------------------------- */
+
   const markLessonComplete = () => {
-    if (!completedLessons.includes(lessonKey)) {
-      setCompletedLessons(previous => [...previous, lessonKey]);
+    const updatedLessons = completedLessons.includes(lessonKey)
+      ? completedLessons
+      : [...completedLessons, lessonKey];
+
+    setCompletedLessons(updatedLessons);
+
+    const allSectionLessonsComplete = section.lessons.every(
+      (_, index) => updatedLessons.includes(`${activeSection}-${index}`)
+    );
+
+    if (allSectionLessonsComplete) {
+      setCompletedSections(previous =>
+        previous.includes(activeSection)
+          ? previous
+          : [...previous, activeSection]
+      );
     }
   };
+
+  /* ---------------------------------------------------------
+     NAVIGATION
+  --------------------------------------------------------- */
 
   const selectLesson = (sectionIndex, lessonIndex) => {
     setActiveSection(sectionIndex);
     setActiveLesson(lessonIndex);
     setActiveTab('lesson');
-    setAnswers({});
-    setShowResults(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   };
 
   const nextLesson = () => {
@@ -1286,24 +1196,9 @@ export default function B2Course() {
     }
   };
 
-  const handleAnswer = (questionIndex, optionIndex) => {
-    if (showResults) return;
-
-    setAnswers(previous => ({
-      ...previous,
-      [questionIndex]: optionIndex
-    }));
-  };
-
-  const submitQuiz = () => {
-    setShowResults(true);
-  };
-
-  const score = lesson.questions.reduce(
-    (total, question, index) =>
-      total + (answers[index] === question.answer ? 1 : 0),
-    0
-  );
+  /* ---------------------------------------------------------
+     SAVE WRITING
+  --------------------------------------------------------- */
 
   const saveWriting = value => {
     setWriting(previous => ({
@@ -1312,17 +1207,36 @@ export default function B2Course() {
     }));
   };
 
+  /* ---------------------------------------------------------
+     SAVE SENTENCE BUILDING
+  --------------------------------------------------------- */
+
+  const saveSentencePractice = value => {
+    setSentencePractice(previous => ({
+      ...previous,
+      [lessonKey]: value
+    }));
+  };
+
+  /* ---------------------------------------------------------
+     TABS
+  --------------------------------------------------------- */
+
   const tabs = [
-    ['lesson', '📘 Lesson'],
+    ['lesson', '📘 Lesson Guide'],
     ['vocabulary', '📚 Vocabulary'],
     ['grammar', '✍️ Grammar'],
+    ['sentences', '🧩 Sentence Building'],
     ['dialogue', '💬 Dialogue'],
     ['reading', '📖 Reading'],
     ['listening', '🎧 Listening'],
     ['speaking', '🎤 Speaking'],
-    ['writing', '📝 Writing'],
-    ['quiz', '✅ Quiz']
+    ['writing', '📝 Writing']
   ];
+
+  /* ---------------------------------------------------------
+     COMMON STYLES
+  --------------------------------------------------------- */
 
   const cardStyle = {
     background: '#ffffff',
@@ -1338,414 +1252,536 @@ export default function B2Course() {
     color: '#102a43'
   };
 
-  const renderGermanParagraphs = paragraphs => (
-    <div>
-      {paragraphs.map((text, index) => (
+  /* =========================================================
+     LESSON GUIDE
+  ========================================================= */
+
+  const renderLessonGuide = () => (
+    <>
+      <div style={cardStyle}>
+        <h2>{lesson.title}</h2>
+
+        <h3 style={{ color: '#08a6a6' }}>
+          {lesson.subtitle}
+        </h3>
+
+        <AudioButton text={lesson.subtitle} />
+
+        <p style={{ lineHeight: '1.8' }}>
+          Welcome to this B2 lesson. At this level, your goal is not simply
+          to understand individual German sentences. You should be able to
+          understand complex ideas, express opinions, compare different
+          viewpoints and communicate confidently in professional and
+          everyday situations.
+        </p>
+
+        <div className="b2-learning-box">
+          <h3>Learning Objectives</h3>
+
+          <ul>
+            <li>Understand and actively use the lesson vocabulary.</li>
+            <li>Understand the grammar structure and when it is appropriate.</li>
+            <li>Build more complex German sentences.</li>
+            <li>Understand longer spoken and written passages.</li>
+            <li>Express opinions with reasons and relevant examples.</li>
+            <li>Communicate naturally in discussions and formal situations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style={cardStyle}>
+        <h3>1. Key Vocabulary</h3>
+
+        <p>
+          Begin by studying the most important expressions in this lesson.
+          Pay attention to the article, pronunciation and English meaning.
+        </p>
+
+        {lesson.vocabulary.slice(0, 5).map((item, index) => (
+          <div className="b2-preview-word" key={index}>
+            <div>
+              <strong>{item[0]}</strong>
+              <span>{item[1]}</span>
+            </div>
+
+            <AudioButton text={item[0]} />
+          </div>
+        ))}
+      </div>
+
+      <div style={cardStyle}>
+        <h3>2. Grammar Focus</h3>
+
+        <h4 style={{ color: '#087f83' }}>
+          {lesson.grammar.title}
+        </h4>
+
+        <p style={{ lineHeight: '1.8' }}>
+          {lesson.grammar.explanation}
+        </p>
+
+        <h4>Important Rules</h4>
+
+        <ul>
+          {lesson.grammar.rules.slice(0, 3).map((rule, index) => (
+            <li key={index} style={{ marginBottom: '10px' }}>
+              {rule}
+            </li>
+          ))}
+        </ul>
+
+        <h4>Examples</h4>
+
+        <GermanPassage sentences={lesson.grammar.examples.slice(0, 2)} />
+      </div>
+
+      <div style={cardStyle}>
+        <h3>3. Reading Preview</h3>
+
+        <p>
+          Read the following sentences and listen to their pronunciation.
+        </p>
+
+        <GermanPassage sentences={lesson.reading.slice(0, 2)} />
+      </div>
+
+      <div style={cardStyle}>
+        <h3>4. Your Learning Strategy</h3>
+
+        <div className="b2-learning-box">
+          <ol>
+            <li>Study the vocabulary and listen to each word.</li>
+            <li>Read the grammar explanation carefully.</li>
+            <li>Listen to the examples and repeat them aloud.</li>
+            <li>Practise creating your own sentences.</li>
+            <li>Read the passage and identify its main message.</li>
+            <li>Complete the speaking and writing activities.</li>
+          </ol>
+        </div>
+      </div>
+    </>
+  );
+
+  /* =========================================================
+     VOCABULARY
+  ========================================================= */
+
+  const renderVocabulary = () => (
+    <div style={cardStyle}>
+      <h2>Advanced B2 Vocabulary</h2>
+
+      <p>
+        Learn the meaning, pronunciation and practical use of each
+        expression. Listen carefully and repeat the words aloud.
+      </p>
+
+      {lesson.vocabulary.map((item, index) => (
+        <div className="b2-vocabulary-item" key={index}>
+          <div>
+            <strong>{item[0]}</strong>
+            <div>{item[1]}</div>
+          </div>
+
+          <AudioButton text={item[0]} />
+        </div>
+      ))}
+
+      <div className="b2-learning-box" style={{ marginTop: '20px' }}>
+        <strong>Vocabulary practice</strong>
+
+        <p>
+          Choose five expressions from this lesson and create your own
+          German sentences. Try to use the expressions in realistic
+          situations rather than memorising isolated translations.
+        </p>
+      </div>
+    </div>
+  );
+
+  /* =========================================================
+     GRAMMAR
+  ========================================================= */
+
+  const renderGrammar = () => (
+    <div style={cardStyle}>
+      <h2>{lesson.grammar.title}</h2>
+
+      <p style={{ lineHeight: '1.8' }}>
+        {lesson.grammar.explanation}
+      </p>
+
+      <div className="b2-learning-box">
+        <h3>Grammar Rules</h3>
+
+        {lesson.grammar.rules.map((rule, index) => (
+          <p key={index}>
+            <strong>{index + 1}.</strong> {rule}
+          </p>
+        ))}
+      </div>
+
+      <h3>Examples and Pronunciation</h3>
+
+      <p>
+        Listen to each example. Pay attention to word order,
+        verb position and sentence structure.
+      </p>
+
+      <GermanPassage sentences={lesson.grammar.examples} />
+
+      <div className="b2-learning-box" style={{ marginTop: '20px' }}>
+        <h3>How to Master This Grammar</h3>
+
+        <ol>
+          <li>Understand the explanation before memorising examples.</li>
+          <li>Identify the grammatical structure in every example.</li>
+          <li>Listen to the sentence and repeat it aloud.</li>
+          <li>Change the subject or vocabulary to create new sentences.</li>
+          <li>Try using the structure in a longer conversation.</li>
+        </ol>
+      </div>
+    </div>
+  );
+
+  /* =========================================================
+     SENTENCE BUILDING
+  ========================================================= */
+
+  const renderSentenceBuilding = () => (
+    <div style={cardStyle}>
+      <h2>Sentence Building — Satzbildung</h2>
+
+      <p>
+        This activity helps you move from understanding German grammar
+        to using it independently. Do not simply copy the examples.
+        Create your own sentences using the grammar structure.
+      </p>
+
+      <div className="b2-learning-box">
+        <h3>Step 1: Study the Model Sentences</h3>
+
+        <GermanPassage sentences={lesson.grammar.examples.slice(0, 3)} />
+      </div>
+
+      <div className="b2-learning-box">
+        <h3>Step 2: Identify the Structure</h3>
+
+        <p>
+          Grammar focus:
+        </p>
+
+        <strong style={{ color: '#087f83', fontSize: '18px' }}>
+          {lesson.grammar.title}
+        </strong>
+
+        <p style={{ marginTop: '10px' }}>
+          Think about how the sentence is constructed. Identify the
+          important verb forms, connectors and word order.
+        </p>
+      </div>
+
+      <div className="b2-learning-box">
+        <h3>Step 3: Create Your Own Sentences</h3>
+
+        <p>
+          Write at least five original German sentences using the
+          grammar structure from this lesson.
+        </p>
+
+        <p>
+          Try to include different subjects, situations and vocabulary.
+          Your sentences should communicate complete ideas.
+        </p>
+
+        <textarea
+          value={sentencePractice[lessonKey] || ''}
+          onChange={event => saveSentencePractice(event.target.value)}
+          placeholder="Schreiben Sie Ihre eigenen deutschen Sätze hier..."
+          className="b2-practice-textarea"
+        />
+
+        <p className="b2-save-message">
+          Your sentence-building practice is saved automatically.
+        </p>
+      </div>
+
+      <div className="b2-learning-box">
+        <h3>Step 4: Self-Review</h3>
+
+        <ul>
+          <li>Did you use the correct grammatical structure?</li>
+          <li>Is the verb in the correct position?</li>
+          <li>Did you use the correct verb form?</li>
+          <li>Are your sentences complete and understandable?</li>
+          <li>Can you use the same structure in conversation?</li>
+        </ul>
+      </div>
+    </div>
+  );
+
+  /* =========================================================
+     DIALOGUE
+  ========================================================= */
+
+  const renderDialogue = () => (
+    <div style={cardStyle}>
+      <h2>German Conversation — Dialog</h2>
+
+      <p>
+        Listen to both speakers. Pay attention to natural expressions,
+        sentence structure and the way opinions are communicated.
+      </p>
+
+      {lesson.dialogue.map((line, index) => (
         <div
           key={index}
+          className="b2-dialogue-line"
           style={{
-            ...germanTextStyle,
-            marginBottom: '14px',
-            padding: '12px',
-            background: '#f5f9fc',
-            borderRadius: '8px'
+            background: line[0] === 'A' ? '#e5f7f7' : '#f1f5f9'
           }}
         >
-          {text}
+          <strong>Speaker {line[0]}</strong>
+
+          <p style={germanTextStyle}>
+            {line[1]}
+          </p>
+
+          <AudioButton text={line[1]} />
+        </div>
+      ))}
+
+      <div className="b2-learning-box">
+        <h3>Conversation Practice</h3>
+
+        <ol>
+          <li>Listen to the entire conversation.</li>
+          <li>Repeat each sentence after the speaker.</li>
+          <li>Practise both roles.</li>
+          <li>Try to reproduce the conversation without reading.</li>
+          <li>Change some expressions and create your own dialogue.</li>
+        </ol>
+      </div>
+    </div>
+  );
+
+  /* =========================================================
+     READING
+  ========================================================= */
+
+  const renderReading = () => (
+    <div style={cardStyle}>
+      <h2>Reading Comprehension — Lesen</h2>
+
+      <p>
+        Read the complete passage carefully. Listen to every sentence
+        and pay attention to how the ideas are connected.
+      </p>
+
+      <GermanPassage sentences={lesson.reading} />
+
+      <div className="b2-learning-box" style={{ marginTop: '20px' }}>
+        <h3>Reading Comprehension Practice</h3>
+
+        <ol>
+          <li>What is the main topic of the passage?</li>
+          <li>What are the most important arguments?</li>
+          <li>Which problems or challenges are mentioned?</li>
+          <li>What solutions or conclusions are presented?</li>
+          <li>Can you summarise the passage in German?</li>
+        </ol>
+
+        <p>
+          Try to explain the main message in your own words without
+          translating every sentence.
+        </p>
+      </div>
+    </div>
+  );
+
+  /* =========================================================
+     LISTENING
+  ========================================================= */
+
+  const renderListening = () => (
+    <div style={cardStyle}>
+      <h2>Listening Comprehension — Hören</h2>
+
+      <p>
+        Listen to each passage carefully. You can replay the audio
+        as many times as necessary.
+      </p>
+
+      {lesson.listening.map((text, index) => (
+        <div className="b2-listening-card" key={index}>
+          <strong>Listening Passage {index + 1}</strong>
+
+          <p style={germanTextStyle}>
+            {text}
+          </p>
+
           <AudioButton text={text} />
         </div>
       ))}
+
+      <div className="b2-learning-box">
+        <h3>Listening Practice Method</h3>
+
+        <ol>
+          <li>Listen once without reading the German text.</li>
+          <li>Identify the general topic.</li>
+          <li>Listen again and identify important details.</li>
+          <li>Read the German sentence and check your understanding.</li>
+          <li>Listen once more and repeat the sentence aloud.</li>
+        </ol>
+
+        <h3>Comprehension Questions</h3>
+
+        <ul>
+          <li>What is the main message?</li>
+          <li>Which important information did you hear?</li>
+          <li>What conclusion can you draw?</li>
+        </ul>
+      </div>
     </div>
   );
 
-  const renderQuiz = () => (
+  /* =========================================================
+     SPEAKING
+  ========================================================= */
+
+  const renderSpeaking = () => (
     <div style={cardStyle}>
-      <h2>Lesson Assessment</h2>
-      <p>Test your understanding of this lesson.</p>
+      <h2>Speaking Practice — Sprechen</h2>
 
-      {lesson.questions.map((question, index) => (
-        <div
-          key={index}
-          style={{
-            marginBottom: '25px',
-            paddingBottom: '18px',
-            borderBottom: '1px solid #e5e7eb'
-          }}
-        >
-          <h3 style={{ color: '#102a43' }}>
-            {index + 1}. {question.q}
-          </h3>
+      <p>
+        Answer the following questions aloud. At B2 level, your
+        responses should include clear explanations, supporting
+        arguments and relevant examples.
+      </p>
 
-          <AudioButton text={question.q} />
+      {lesson.speaking.map((question, index) => (
+        <div className="b2-speaking-card" key={index}>
+          <h3>Speaking Task {index + 1}</h3>
 
-          {question.options.map((option, optionIndex) => (
-            <button
-              key={optionIndex}
-              onClick={() => handleAnswer(index, optionIndex)}
-              style={{
-                display: 'block',
-                width: '100%',
-                padding: '12px',
-                margin: '9px 0',
-                textAlign: 'left',
-                borderRadius: '8px',
-                cursor: showResults ? 'default' : 'pointer',
-                border: answers[index] === optionIndex
-                  ? '2px solid #08a6a6'
-                  : '1px solid #d5dde5',
-                background: showResults && optionIndex === question.answer
-                  ? '#d9f7e9'
-                  : answers[index] === optionIndex
-                    ? '#e5f7f7'
-                    : '#ffffff',
-                color: '#102a43'
-              }}
-            >
-              {String.fromCharCode(65 + optionIndex)}. {option}
-              <AudioButton text={option} />
-            </button>
-          ))}
+          <p style={germanTextStyle}>
+            {question}
+          </p>
 
-          {showResults && (
-            <div style={{
-              background: '#f0f9f4',
-              padding: '12px',
-              borderRadius: '8px',
-              marginTop: '10px'
-            }}>
-              <strong>
-                {answers[index] === question.answer
-                  ? 'Correct!'
-                  : 'Incorrect'}
-              </strong>
-              <p>{question.explanation}</p>
-            </div>
-          )}
+          <AudioButton text={question} />
         </div>
       ))}
 
-      {!showResults ? (
-        <button
-          className="b2-primary"
-          onClick={submitQuiz}
-          disabled={Object.keys(answers).length !== lesson.questions.length}
-        >
-          Submit Answers
-        </button>
-      ) : (
-        <div style={{
-          padding: '18px',
-          background: '#e5f7f7',
-          borderRadius: '10px'
-        }}>
-          <h3>Your Score: {score} / {lesson.questions.length}</h3>
-          <p>
-            {score === lesson.questions.length
-              ? 'Excellent work! Alle Antworten sind richtig.'
-              : 'Keep practising. Wiederholung hilft dir, dich zu verbessern.'}
-          </p>
-          <button
-            className="b2-primary"
-            onClick={() => {
-              setAnswers({});
-              setShowResults(false);
-            }}
-          >
-            Try Again
-          </button>
-        </div>
-      )}
+      <div className="b2-learning-box">
+        <h3>B2 Speaking Structure</h3>
+
+        <ol>
+          <li><strong>Einleitung:</strong> Introduce the topic.</li>
+          <li><strong>Meinung:</strong> State your personal opinion.</li>
+          <li><strong>Begründung:</strong> Explain your reasons.</li>
+          <li><strong>Beispiele:</strong> Give relevant examples.</li>
+          <li><strong>Gegenargument:</strong> Consider another viewpoint.</li>
+          <li><strong>Schluss:</strong> Present a clear conclusion.</li>
+        </ol>
+      </div>
     </div>
   );
+
+  /* =========================================================
+     WRITING
+  ========================================================= */
+
+  const renderWriting = () => (
+    <div style={cardStyle}>
+      <h2>Writing Practice — Schreiben</h2>
+
+      <p>
+        Complete the following B2 writing task. Organise your ideas
+        into clear paragraphs and use appropriate linking expressions.
+      </p>
+
+      <div className="b2-learning-box">
+        <h3>Writing Task</h3>
+
+        <p style={{ lineHeight: '1.8' }}>
+          {lesson.writing}
+        </p>
+      </div>
+
+      <label htmlFor="b2-writing">
+        <strong>Your German Answer</strong>
+      </label>
+
+      <textarea
+        id="b2-writing"
+        value={writing[lessonKey] || ''}
+        onChange={event => saveWriting(event.target.value)}
+        placeholder="Schreiben Sie Ihre Antwort hier auf Deutsch..."
+        className="b2-practice-textarea"
+        style={{ minHeight: '300px' }}
+      />
+
+      <p className="b2-save-message">
+        Your writing is saved automatically on this device.
+      </p>
+
+      <div className="b2-learning-box">
+        <h3>B2 Writing Checklist</h3>
+
+        <ul>
+          <li>Have you answered every part of the task?</li>
+          <li>Is your introduction clear?</li>
+          <li>Have you organised your ideas into paragraphs?</li>
+          <li>Have you explained your arguments?</li>
+          <li>Have you used appropriate linking expressions?</li>
+          <li>Have you included relevant examples?</li>
+          <li>Have you checked grammar, spelling and word order?</li>
+          <li>Does your conclusion clearly express your position?</li>
+        </ul>
+      </div>
+    </div>
+  );
+
+  /* =========================================================
+     CONTENT ROUTER
+  ========================================================= */
 
   const renderContent = () => {
     switch (activeTab) {
       case 'lesson':
-        return (
-          <>
-            <div style={cardStyle}>
-              <h2>{lesson.title}</h2>
-              <h3 style={{ color: '#08a6a6' }}>{lesson.subtitle}</h3>
-              <p>
-                Welcome to this B2 lesson. Study the material carefully,
-                listen to the German audio and complete all exercises.
-              </p>
-              <div style={{
-                background: '#e5f7f7',
-                padding: '15px',
-                borderRadius: '10px'
-              }}>
-                <strong>Learning objectives</strong>
-                <ul>
-                  <li>Expand your advanced German vocabulary.</li>
-                  <li>Understand and apply B2 grammar.</li>
-                  <li>Improve your reading and listening skills.</li>
-                  <li>Express opinions and arguments confidently.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div style={cardStyle}>
-              <h3>Lesson Vocabulary</h3>
-              {lesson.vocabulary.slice(0, 5).map((item, index) => (
-                <div key={index} style={{
-                  padding: '10px 0',
-                  borderBottom: '1px solid #eee'
-                }}>
-                  <strong>{item[0]}</strong>
-                  <span style={{ marginLeft: '10px', color: '#64748b' }}>
-                    — {item[1]}
-                  </span>
-                  <AudioButton text={item[0]} />
-                </div>
-              ))}
-            </div>
-
-            <div style={cardStyle}>
-              <h3>Grammar Preview: {lesson.grammar.title}</h3>
-              <p>{lesson.grammar.explanation}</p>
-              {lesson.grammar.examples.slice(0, 2).map((example, index) => (
-                <div key={index} style={{ margin: '12px 0' }}>
-                  {example}
-                  <AudioButton text={example} />
-                </div>
-              ))}
-            </div>
-
-            <div style={cardStyle}>
-              <h3>Reading Preview</h3>
-              {renderGermanParagraphs(lesson.reading.slice(0, 2))}
-            </div>
-          </>
-        );
+        return renderLessonGuide();
 
       case 'vocabulary':
-        return (
-          <div style={cardStyle}>
-            <h2>Advanced B2 Vocabulary</h2>
-            <p>Learn the words and listen to their pronunciation.</p>
-
-            {lesson.vocabulary.map((item, index) => (
-              <div key={index} style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '10px',
-                padding: '14px 0',
-                borderBottom: '1px solid #e5e7eb'
-              }}>
-                <div>
-                  <strong style={{ color: '#102a43', fontSize: '17px' }}>
-                    {item[0]}
-                  </strong>
-                  <div style={{ color: '#64748b' }}>{item[1]}</div>
-                </div>
-                <AudioButton text={item[0]} />
-              </div>
-            ))}
-          </div>
-        );
+        return renderVocabulary();
 
       case 'grammar':
-        return (
-          <div style={cardStyle}>
-            <h2>{lesson.grammar.title}</h2>
-            <p>{lesson.grammar.explanation}</p>
+        return renderGrammar();
 
-            <h3>Grammar Rules</h3>
-            <ul>
-              {lesson.grammar.rules.map((rule, index) => (
-                <li key={index} style={{ marginBottom: '12px' }}>
-                  {rule}
-                </li>
-              ))}
-            </ul>
-
-            <h3>Examples</h3>
-            {renderGermanParagraphs(lesson.grammar.examples)}
-
-            <div style={{
-              padding: '15px',
-              background: '#e5f7f7',
-              borderRadius: '10px',
-              marginTop: '20px'
-            }}>
-              <strong>Learning tip</strong>
-              <p>
-                Read every example aloud and listen to the pronunciation.
-                Then create your own sentences using the grammar structure.
-              </p>
-            </div>
-          </div>
-        );
+      case 'sentences':
+        return renderSentenceBuilding();
 
       case 'dialogue':
-        return (
-          <div style={cardStyle}>
-            <h2>German Conversation</h2>
-            <p>Listen to both speakers and practise the conversation.</p>
-
-            {lesson.dialogue.map((line, index) => (
-              <div key={index} style={{
-                padding: '15px',
-                marginBottom: '12px',
-                background: line[0] === 'A' ? '#e5f7f7' : '#f1f5f9',
-                borderRadius: '10px'
-              }}>
-                <strong>Speaker {line[0]}</strong>
-                <p style={germanTextStyle}>{line[1]}</p>
-                <AudioButton text={line[1]} />
-              </div>
-            ))}
-          </div>
-        );
+        return renderDialogue();
 
       case 'reading':
-        return (
-          <div style={cardStyle}>
-            <h2>Reading Comprehension — Lesen</h2>
-            <p>
-              Read the text carefully. Listen to each paragraph and identify
-              the main ideas.
-            </p>
-            {renderGermanParagraphs(lesson.reading)}
-          </div>
-        );
+        return renderReading();
 
       case 'listening':
-        return (
-          <div style={cardStyle}>
-            <h2>Listening Comprehension — Hören</h2>
-            <p>
-              Listen to each passage carefully. You can replay the audio
-              as many times as you need.
-            </p>
-            {lesson.listening.map((text, index) => (
-              <div key={index} style={{
-                padding: '18px',
-                background: '#f1f5f9',
-                borderRadius: '10px',
-                marginBottom: '15px'
-              }}>
-                <strong>Listening {index + 1}</strong>
-                <p style={germanTextStyle}>{text}</p>
-                <AudioButton text={text} />
-              </div>
-            ))}
-            <p>
-              <strong>Practice:</strong> After listening, explain the main
-              message in your own words.
-            </p>
-          </div>
-        );
+        return renderListening();
 
       case 'speaking':
-        return (
-          <div style={cardStyle}>
-            <h2>Speaking Practice — Sprechen</h2>
-            <p>
-              Answer the following questions aloud. Give reasons and examples
-              to support your opinions.
-            </p>
-
-            {lesson.speaking.map((question, index) => (
-              <div key={index} style={{
-                padding: '16px',
-                background: '#f1f5f9',
-                borderRadius: '10px',
-                marginBottom: '15px'
-              }}>
-                <h3>Speaking Task {index + 1}</h3>
-                <p style={germanTextStyle}>{question}</p>
-                <AudioButton text={question} />
-              </div>
-            ))}
-
-            <div style={{
-              padding: '15px',
-              background: '#e5f7f7',
-              borderRadius: '10px'
-            }}>
-              <strong>B2 speaking tip</strong>
-              <p>
-                Structure your answer: introduce the topic, explain your
-                position, give examples, consider another viewpoint and
-                conclude clearly.
-              </p>
-            </div>
-          </div>
-        );
+        return renderSpeaking();
 
       case 'writing':
-        return (
-          <div style={cardStyle}>
-            <h2>Writing Practice — Schreiben</h2>
-            <p>
-              Complete the following B2 writing task. Organise your ideas
-              into clear paragraphs and use appropriate linking expressions.
-            </p>
-
-            <div style={{
-              padding: '18px',
-              background: '#e5f7f7',
-              borderRadius: '10px',
-              marginBottom: '20px'
-            }}>
-              <strong>Writing Task</strong>
-              <p style={germanTextStyle}>{lesson.writing}</p>
-              <AudioButton text={lesson.writing} />
-            </div>
-
-            <label>
-              <strong>Your German Answer</strong>
-            </label>
-            <textarea
-              value={writing[lessonKey] || ''}
-              onChange={event => saveWriting(event.target.value)}
-              placeholder="Schreiben Sie Ihre Antwort hier auf Deutsch..."
-              style={{
-                width: '100%',
-                minHeight: '250px',
-                padding: '15px',
-                marginTop: '10px',
-                borderRadius: '10px',
-                border: '1px solid #cbd5e1',
-                fontSize: '16px',
-                lineHeight: '1.7',
-                resize: 'vertical',
-                boxSizing: 'border-box'
-              }}
-            />
-
-            <p style={{ color: '#64748b' }}>
-              Your writing is saved automatically on this device.
-            </p>
-
-            <div style={{
-              padding: '15px',
-              background: '#f1f5f9',
-              borderRadius: '10px'
-            }}>
-              <strong>Writing checklist</strong>
-              <ul>
-                <li>Have you answered every part of the task?</li>
-                <li>Is your introduction clear?</li>
-                <li>Have you explained your arguments?</li>
-                <li>Have you used appropriate linking words?</li>
-                <li>Have you checked grammar and spelling?</li>
-              </ul>
-            </div>
-          </div>
-        );
-
-      case 'quiz':
-        return renderQuiz();
+        return renderWriting();
 
       default:
-        return null;
+        return renderLessonGuide();
     }
   };
+
+  /* =========================================================
+     USER INTERFACE
+  ========================================================= */
 
   return (
     <div className="b2-course">
@@ -1797,6 +1833,13 @@ export default function B2Course() {
 
         .b2-audio:hover {
           background: #c9eeee;
+        }
+
+        .b2-audio:focus-visible,
+        .b2-tab:focus-visible,
+        .b2-primary:focus-visible {
+          outline: 3px solid #f59e0b;
+          outline-offset: 3px;
         }
 
         .b2-tab {
@@ -1885,6 +1928,101 @@ export default function B2Course() {
           transition: width 0.3s;
         }
 
+        .b2-learning-box {
+          padding: 18px;
+          background: #e5f7f7;
+          border-radius: 10px;
+          margin-top: 16px;
+          line-height: 1.8;
+        }
+
+        .b2-learning-box h3 {
+          margin-top: 0;
+        }
+
+        .b2-learning-box li {
+          margin-bottom: 9px;
+        }
+
+        .b2-preview-word,
+        .b2-vocabulary-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 13px 0;
+          border-bottom: 1px solid #e5e7eb;
+        }
+
+        .b2-preview-word strong,
+        .b2-vocabulary-item strong {
+          display: block;
+          color: #102a43;
+          font-size: 17px;
+        }
+
+        .b2-preview-word span,
+        .b2-vocabulary-item div div {
+          display: block;
+          color: #64748b;
+          margin-top: 4px;
+        }
+
+        .b2-passage-sentence {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          font-size: 16px;
+          line-height: 1.8;
+          color: #102a43;
+          margin-bottom: 12px;
+          padding: 13px;
+          background: #f5f9fc;
+          border-radius: 8px;
+        }
+
+        .b2-dialogue-line {
+          padding: 16px;
+          margin-bottom: 12px;
+          border-radius: 10px;
+        }
+
+        .b2-listening-card,
+        .b2-speaking-card {
+          padding: 18px;
+          background: #f1f5f9;
+          border-radius: 10px;
+          margin-bottom: 15px;
+        }
+
+        .b2-practice-textarea {
+          width: 100%;
+          min-height: 220px;
+          padding: 15px;
+          margin-top: 12px;
+          border-radius: 10px;
+          border: 1px solid #cbd5e1;
+          font-size: 16px;
+          line-height: 1.7;
+          resize: vertical;
+          box-sizing: border-box;
+          font-family: Arial, sans-serif;
+          color: #102a43;
+        }
+
+        .b2-practice-textarea:focus {
+          outline: 2px solid #08a6a6;
+          border-color: #08a6a6;
+        }
+
+        .b2-save-message {
+          color: #64748b;
+          font-size: 13px;
+        }
+
         @media(max-width: 850px) {
           .b2-layout {
             grid-template-columns: 1fr;
@@ -1893,18 +2031,30 @@ export default function B2Course() {
           .b2-sidebar {
             position: static;
           }
+
+          .b2-header {
+            padding: 20px;
+          }
+
+          .b2-passage-sentence {
+            align-items: flex-start;
+          }
         }
       `}</style>
 
+      {/* COURSE HEADER */}
+
       <div className="b2-header">
-        <div style={{
-          display: 'inline-block',
-          background: '#08a6a6',
-          padding: '6px 12px',
-          borderRadius: '20px',
-          fontSize: '13px',
-          fontWeight: 'bold'
-        }}>
+        <div
+          style={{
+            display: 'inline-block',
+            background: '#08a6a6',
+            padding: '6px 12px',
+            borderRadius: '20px',
+            fontSize: '13px',
+            fontWeight: 'bold'
+          }}
+        >
           DEUTSCHBRIDGE B2
         </div>
 
@@ -1918,29 +2068,40 @@ export default function B2Course() {
         </p>
 
         <div style={{ marginTop: '20px' }}>
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            fontSize: '14px'
-          }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              fontSize: '14px'
+            }}
+          >
             <span>Course Progress</span>
             <strong>{progress}%</strong>
           </div>
+
           <div className="b2-progress">
             <div
               className="b2-progress-fill"
               style={{ width: `${progress}%` }}
             />
           </div>
+
           <p style={{ fontSize: '13px', color: '#dce8f0' }}>
             {completedLessons.length} of {totalLessons} lessons completed
           </p>
         </div>
       </div>
 
+      {/* MAIN COURSE LAYOUT */}
+
       <div className="b2-layout">
+
+        {/* SIDEBAR */}
+
         <aside className="b2-sidebar">
-          <h3 style={{ marginTop: 0 }}>B2 Course Sections</h3>
+          <h3 style={{ marginTop: 0 }}>
+            B2 Course Sections
+          </h3>
 
           {courseSections.map((item, sectionIndex) => (
             <div key={item.id}>
@@ -1952,18 +2113,27 @@ export default function B2Course() {
                   setActiveSection(sectionIndex);
                   setActiveLesson(0);
                   setActiveTab('lesson');
-                  setAnswers({});
-                  setShowResults(false);
+
+                  if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                  }
                 }}
               >
-                <strong>{item.id}. {item.title}</strong>
-                <div style={{
-                  fontSize: '12px',
-                  color: '#64748b',
-                  marginTop: '4px'
-                }}>
+                <strong>
+                  {item.id}. {item.title}
+                </strong>
+
+                <div
+                  style={{
+                    fontSize: '12px',
+                    color: '#64748b',
+                    marginTop: '4px'
+                  }}
+                >
                   {item.lessons.filter((_, lessonIndex) =>
-                    completedLessons.includes(`${sectionIndex}-${lessonIndex}`)
+                    completedLessons.includes(
+                      `${sectionIndex}-${lessonIndex}`
+                    )
                   ).length} / {item.lessons.length} completed
                 </div>
               </button>
@@ -1976,11 +2146,16 @@ export default function B2Course() {
                       className={`b2-lesson-link ${
                         activeLesson === lessonIndex ? 'active' : ''
                       }`}
-                      onClick={() => selectLesson(sectionIndex, lessonIndex)}
+                      onClick={() =>
+                        selectLesson(sectionIndex, lessonIndex)
+                      }
                     >
-                      {completedLessons.includes(`${sectionIndex}-${lessonIndex}`)
+                      {completedLessons.includes(
+                        `${sectionIndex}-${lessonIndex}`
+                      )
                         ? '✓ '
                         : '○ '}
+
                       {itemLesson.title}
                     </button>
                   ))}
@@ -1990,48 +2165,88 @@ export default function B2Course() {
           ))}
         </aside>
 
+        {/* LESSON CONTENT */}
+
         <main>
-          <div style={{
-            ...cardStyle,
-            marginBottom: '16px'
-          }}>
-            <div style={{
-              fontSize: '13px',
-              color: '#08a6a6',
-              fontWeight: 'bold'
-            }}>
+          <div
+            style={{
+              ...cardStyle,
+              marginBottom: '16px'
+            }}
+          >
+            <div
+              style={{
+                fontSize: '13px',
+                color: '#08a6a6',
+                fontWeight: 'bold'
+              }}
+            >
               SECTION {section.id} — LESSON {activeLesson + 1}
             </div>
 
-            <h2 style={{ marginBottom: '5px' }}>{lesson.title}</h2>
-            <p style={{ color: '#64748b' }}>{lesson.subtitle}</p>
+            <h2 style={{ marginBottom: '5px' }}>
+              {lesson.title}
+            </h2>
+
+            <p style={{ color: '#64748b' }}>
+              {lesson.subtitle}
+              <AudioButton text={lesson.subtitle} compact />
+            </p>
+
             <p>{section.description}</p>
+
+            <div
+              style={{
+                background: '#f1f5f9',
+                padding: '12px',
+                borderRadius: '8px'
+              }}
+            >
+              <strong>Section progress:</strong>{' '}
+              {sectionProgress} / {section.lessons.length} lessons completed
+            </div>
           </div>
+
+          {/* LESSON TABS */}
 
           <div className="b2-tabs">
             {tabs.map(tab => (
               <button
                 key={tab[0]}
-                className={`b2-tab ${activeTab === tab[0] ? 'active' : ''}`}
-                onClick={() => setActiveTab(tab[0])}
+                className={`b2-tab ${
+                  activeTab === tab[0] ? 'active' : ''
+                }`}
+                onClick={() => {
+                  setActiveTab(tab[0]);
+
+                  if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                  }
+                }}
               >
                 {tab[1]}
               </button>
             ))}
           </div>
 
+          {/* ACTIVE LESSON CONTENT */}
+
           {renderContent()}
 
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: '10px',
-            flexWrap: 'wrap',
-            marginTop: '20px',
-            padding: '15px',
-            background: 'white',
-            borderRadius: '12px'
-          }}>
+          {/* LESSON NAVIGATION */}
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              gap: '10px',
+              flexWrap: 'wrap',
+              marginTop: '20px',
+              padding: '15px',
+              background: 'white',
+              borderRadius: '12px'
+            }}
+          >
             <button
               className="b2-primary"
               onClick={previousLesson}
@@ -2060,38 +2275,47 @@ export default function B2Course() {
           </div>
 
           {completedLessons.includes(lessonKey) && (
-            <p style={{
-              color: '#087f55',
-              fontWeight: 'bold',
-              textAlign: 'center'
-            }}>
+            <p
+              style={{
+                color: '#087f55',
+                fontWeight: 'bold',
+                textAlign: 'center'
+              }}
+            >
               ✓ You have completed this lesson.
             </p>
           )}
         </main>
       </div>
 
-      <div style={{
-        marginTop: '25px',
-        padding: '20px',
-        background: '#e5f7f7',
-        borderRadius: '12px'
-      }}>
+      {/* COURSE INFORMATION */}
+
+      <div
+        style={{
+          marginTop: '25px',
+          padding: '20px',
+          background: '#e5f7f7',
+          borderRadius: '12px'
+        }}
+      >
         <h3>Goethe-Zertifikat B2 Preparation</h3>
+
         <p>
           This course develops skills relevant to the four Goethe B2
           examination modules:
         </p>
+
         <ul>
           <li><strong>Lesen:</strong> Reading comprehension</li>
           <li><strong>Hören:</strong> Listening comprehension</li>
           <li><strong>Schreiben:</strong> Written communication</li>
           <li><strong>Sprechen:</strong> Oral communication</li>
         </ul>
+
         <p style={{ fontSize: '13px' }}>
-          These are course exercises, not a complete official Goethe mock
-          examination. A separate timed exam simulation should be added
-          for full examination practice.
+          These are course learning activities, not a complete official
+          Goethe mock examination. A separate timed examination simulation
+          can be added for full examination practice.
         </p>
       </div>
     </div>

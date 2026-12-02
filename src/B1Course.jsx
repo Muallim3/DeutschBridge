@@ -3,7 +3,7 @@ import './App.css';
 
 /* =========================================================
    DEUTSCHBRIDGE — B1 GERMAN COURSE
-   8 SECTIONS | 16 LESSONS | GOETHE B1 PREPARATION
+   8 SECTIONS | 16 LESSONS | LEARNING-FOCUSED B1 COURSE
 ========================================================= */
 
 const courseSections = [
@@ -890,6 +890,20 @@ function GermanText({ text, style = {} }) {
   );
 }
 
+function GermanPassage({ text }) {
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  return (
+    <span>
+      {sentences.map((sentence, index) => (
+        <span key={index} style={{ display: 'inline' }}>
+          {sentence}{' '}
+          <AudioButton text={sentence.trim()} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /* =========================================================
    MAIN COMPONENT
 ========================================================= */
@@ -930,8 +944,6 @@ export default function B1Course() {
     }
   });
 
-  const [quizAnswers, setQuizAnswers] = useState({});
-  const [assessmentAnswers, setAssessmentAnswers] = useState({});
   const [examAnswers, setExamAnswers] = useState({});
   const [result, setResult] = useState(null);
 
@@ -1041,56 +1053,18 @@ export default function B1Course() {
   const openLesson = (sIndex, lIndex) => {
     setSectionIndex(sIndex);
     setLessonIndex(lIndex);
-    setTab('vocabulary');
-    setQuizAnswers({});
+    setTab('guide');
     setResult(null);
     setView('lesson');
   };
 
   const markLessonComplete = () => {
-    if (!completedLessons.includes(lessonKey)) {
-      setCompletedLessons([...completedLessons, lessonKey]);
-    }
-  };
-
-  const checkQuiz = () => {
-    const questions = currentLesson.quiz;
-    let score = 0;
-
-    questions.forEach((question, index) => {
-      if (quizAnswers[index] === question.answer) score++;
-    });
-
-    setResult({
-      score,
-      total: questions.length,
-      passed: score / questions.length >= 0.7,
-    });
-  };
-
-  const checkAssessment = () => {
-    const questions = currentSection.lessons.flatMap(
-      lesson => lesson.quiz
+    setCompletedLessons(previous =>
+      previous.includes(lessonKey) ? previous : [...previous, lessonKey]
     );
-
-    let score = 0;
-
-    questions.forEach((question, index) => {
-      if (assessmentAnswers[index] === question.answer) score++;
-    });
-
-    const passed = score / questions.length >= 0.7;
-
-    setResult({
-      score,
-      total: questions.length,
-      passed,
-    });
-
-    if (passed && !completedSections.includes(sectionIndex)) {
-      setCompletedSections([...completedSections, sectionIndex]);
-    }
   };
+
+
 
   const checkExam = () => {
     let score = 0;
@@ -1135,25 +1109,27 @@ export default function B1Course() {
   };
 
   const tabs = [
+    'guide',
     'vocabulary',
     'grammar',
+    'building',
     'dialogue',
     'reading',
     'listening',
     'speaking',
     'writing',
-    'quiz',
   ];
 
   const tabNames = {
+    guide: '🧭 Lesson Guide',
     vocabulary: '📖 Vocabulary',
     grammar: '📝 Grammar',
+    building: '🧩 Sentence Building',
     dialogue: '💬 Dialogue',
     reading: '📚 Reading',
     listening: '🎧 Listening',
     speaking: '🎤 Speaking',
     writing: '✍️ Writing',
-    quiz: '✅ Quiz',
   };
 
   const renderQuestions = (questions, answers, setAnswers) => (
@@ -1253,7 +1229,7 @@ export default function B1Course() {
             style={primaryButton}
             onClick={() => setView('exam')}
           >
-            🎓 Goethe B1 Mock Examination
+            🎓 B1 Practice Quiz
           </button>
         </div>
 
@@ -1338,18 +1314,6 @@ export default function B1Course() {
                   </button>
                 );
               })}
-
-              <button
-                onClick={() => {
-                  setSectionIndex(index);
-                  setAssessmentAnswers({});
-                  setResult(null);
-                  setView('assessment');
-                }}
-                style={{ ...secondaryButton, marginTop: '15px' }}
-              >
-                Section Assessment
-              </button>
             </div>
           );
         })}
@@ -1357,7 +1321,7 @@ export default function B1Course() {
         <div style={card}>
           <h2>🎓 Goethe B1 Examination Practice</h2>
           <p>
-            Practise exam-style questions and review your performance.
+            When you are ready, use the optional mock practice to review selected B1 grammar and vocabulary.
           </p>
           <button
             style={primaryButton}
@@ -1367,7 +1331,7 @@ export default function B1Course() {
               setView('exam');
             }}
           >
-            Start Mock Examination
+            Start B1 Practice Quiz
           </button>
         </div>
       </div>
@@ -1405,10 +1369,7 @@ export default function B1Course() {
           {tabs.map(item => (
             <button
               key={item}
-              onClick={() => {
-                setTab(item);
-                setResult(null);
-              }}
+              onClick={() => setTab(item)}
               style={{
                 ...(tab === item ? primaryButton : secondaryButton),
                 fontSize: '13px',
@@ -1418,6 +1379,26 @@ export default function B1Course() {
             </button>
           ))}
         </div>
+
+        {tab === 'guide' && (
+          <div style={card}>
+            <h2>🧭 Lesson Guide – Lernplan</h2>
+            <p><strong>Lesson focus:</strong> {currentLesson.title}</p>
+            <p>{currentSection.description}</p>
+            <h3>How to study this lesson</h3>
+            <ol style={{ lineHeight: 2 }}>
+              <li>Read the vocabulary and listen to each German expression. Repeat it aloud.</li>
+              <li>Study the grammar explanation. Notice the word order and the form used in each example.</li>
+              <li>Build your own sentences using the vocabulary and grammar.</li>
+              <li>Listen to the dialogue and passage more than once. Try to understand them before opening the translations.</li>
+              <li>Answer the speaking questions aloud using complete sentences and reasons or examples.</li>
+              <li>Complete the writing task without copying the model answer. Compare your work afterwards.</li>
+            </ol>
+            <h3>What you should be able to do</h3>
+            <p>By the end, aim to discuss this topic, explain your opinion, describe experiences and connect ideas in clear B1-level German.</p>
+            <button style={primaryButton} onClick={() => setTab('vocabulary')}>Start with Vocabulary →</button>
+          </div>
+        )}
 
         {tab === 'vocabulary' && (
           <div style={card}>
@@ -1472,6 +1453,30 @@ export default function B1Course() {
           </div>
         )}
 
+        {tab === 'building' && (
+          <div style={card}>
+            <h2>🧩 Sentence Building – Sätze bilden</h2>
+            <p>Use the lesson examples as models. Read each German sentence, identify its structure, then create a new sentence about your own life.</p>
+            {currentLesson.grammar.examples.map((example, index) => (
+              <div key={index} style={{ background: '#f4f7fb', padding: '15px', borderRadius: '10px', marginBottom: '12px' }}>
+                <p><strong>Model {index + 1}</strong></p>
+                <GermanText text={example[0]} />
+                <p style={{ color: '#718096' }}>{example[1]}</p>
+                <p><strong>Your turn:</strong> Change the subject, time, place or reason while keeping the grammar structure.</p>
+              </div>
+            ))}
+            <h3>Build a short response</h3>
+            <p>Write 3–5 connected sentences about “{currentLesson.title}”. Try to use at least three vocabulary items and the grammar structure from this lesson.</p>
+            <textarea
+              value={writingAnswers[`${lessonKey}-building`] || ''}
+              onChange={event => setWritingAnswers({ ...writingAnswers, [`${lessonKey}-building`]: event.target.value })}
+              placeholder="Schreiben Sie Ihre eigenen Sätze..."
+              style={{ width: '100%', minHeight: '150px', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e0', boxSizing: 'border-box', fontSize: '15px' }}
+            />
+            <p style={{ color: '#718096' }}>Your sentence-building practice is saved automatically.</p>
+          </div>
+        )}
+
         {tab === 'dialogue' && (
           <div style={card}>
             <h2>💬 Dialogue – Dialog</h2>
@@ -1498,7 +1503,7 @@ export default function B1Course() {
             {currentLesson.reading.map((item, index) => (
               <div key={index}>
                 <p style={{ lineHeight: 2 }}>
-                  <GermanText text={item[0]} />
+                  <GermanPassage text={item[0]} />
                 </p>
                 <hr />
                 <p style={{ color: '#718096', lineHeight: 1.8 }}>
@@ -1512,7 +1517,7 @@ export default function B1Course() {
         {tab === 'listening' && (
           <div style={card}>
             <h2>🎧 Listening – Hören</h2>
-            <p>Listen carefully to the German passage.</p>
+            <p>First listen without reading the translation. Listen again, repeat aloud, and then check the meaning. Each German sentence has its own audio control.</p>
 
             {currentLesson.listening.map((item, index) => (
               <div
@@ -1524,7 +1529,7 @@ export default function B1Course() {
                   marginBottom: '15px',
                 }}
               >
-                <GermanText text={item[0]} />
+                <GermanPassage text={item[0]} />
                 <details style={{ marginTop: '15px' }}>
                   <summary>Show English translation</summary>
                   <p>{item[1]}</p>
@@ -1600,94 +1605,36 @@ export default function B1Course() {
                   borderRadius: '10px',
                 }}
               >
-                {currentLesson.writing.model}
+                <GermanPassage text={currentLesson.writing.model} />
               </pre>
-              <AudioButton text={currentLesson.writing.model} />
+              <AudioButton text=<GermanPassage text={currentLesson.writing.model} /> />
             </details>
           </div>
         )}
 
-        {tab === 'quiz' && (
-          <div style={card}>
-            <h2>✅ Lesson Quiz</h2>
-            <p>Test your understanding of this lesson.</p>
 
-            {currentLesson.quiz.map((question, index) => (
-              <div key={index} style={{ marginBottom: '22px' }}>
-                <h4>
-                  {index + 1}. {question.question}
-                </h4>
-
-                {question.options.map((option, optionIndex) => (
-                  <label
-                    key={optionIndex}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      padding: '10px',
-                      background:
-                        quizAnswers[index] === optionIndex
-                          ? '#e6fffa'
-                          : '#f4f7fb',
-                      borderRadius: '8px',
-                      marginBottom: '7px',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      name={`lesson-${index}`}
-                      checked={quizAnswers[index] === optionIndex}
-                      onChange={() =>
-                        setQuizAnswers({
-                          ...quizAnswers,
-                          [index]: optionIndex,
-                        })
-                      }
-                    />
-                    <span style={{ marginLeft: '10px' }}>{option}</span>
-                    <AudioButton text={option} />
-                  </label>
-                ))}
-              </div>
-            ))}
-
-            <button
-              style={primaryButton}
-              onClick={checkQuiz}
-              disabled={Object.keys(quizAnswers).length !== currentLesson.quiz.length}
-            >
-              Check Answers
-            </button>
-
-            {result && (
-              <div style={{ ...card, marginTop: '20px' }}>
-                <h3>
-                  {result.passed ? '🎉 Well done!' : '📚 Keep practising!'}
-                </h3>
-                <p>
-                  Your score: {result.score}/{result.total}
-                </p>
-                <p>
-                  {result.passed
-                    ? 'You passed this lesson quiz.'
-                    : 'You need at least 70% to pass. Review the lesson and try again.'}
-                </p>
-                {result.passed && (
-                  <button
-                    style={primaryButton}
-                    onClick={() => {
-                      markLessonComplete();
-                      setView('overview');
-                    }}
-                  >
-                    Complete Lesson
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+        <div style={{ ...card, marginTop: '20px', textAlign: 'center' }}>
+          <h3>Lesson progress</h3>
+          <p>{completedLessons.includes(lessonKey) ? '✅ You have marked this lesson complete.' : 'When you have studied all parts and completed the practice, mark this lesson complete.'}</p>
+          <button
+            style={primaryButton}
+            disabled={completedLessons.includes(lessonKey)}
+            onClick={() => {
+              markLessonComplete();
+              setCompletedSections(previous => {
+                const updatedLessons = [...completedLessons, lessonKey];
+                const sectionDone = currentSection.lessons.every((_, index) =>
+                  updatedLessons.includes(`${sectionIndex}-${index}`)
+                );
+                return sectionDone && !previous.includes(sectionIndex)
+                  ? [...previous, sectionIndex]
+                  : previous;
+              });
+            }}
+          >
+            {completedLessons.includes(lessonKey) ? 'Lesson Completed' : 'Mark Lesson Complete'}
+          </button>
+        </div>
 
         <div
           style={{
@@ -1734,57 +1681,6 @@ export default function B1Course() {
   }
 
   /* =======================================================
-     SECTION ASSESSMENT
-  ======================================================= */
-
-  if (view === 'assessment') {
-    const questions = currentSection.lessons.flatMap(
-      lesson => lesson.quiz
-    );
-
-    return (
-      <div style={{ padding: '20px', color: '#102a43' }}>
-        <button
-          style={secondaryButton}
-          onClick={() => setView('overview')}
-        >
-          ← Back to Course
-        </button>
-
-        <h1>Section Assessment</h1>
-        <h3>{currentSection.title}</h3>
-        <p>Answer all questions. You need at least 70% to pass.</p>
-
-        {renderQuestions(
-          questions,
-          assessmentAnswers,
-          setAssessmentAnswers
-        )}
-
-        <button
-          style={primaryButton}
-          disabled={Object.keys(assessmentAnswers).length !== questions.length}
-          onClick={checkAssessment}
-        >
-          Submit Assessment
-        </button>
-
-        {result && (
-          <div style={{ ...card, marginTop: '20px' }}>
-            <h2>{result.passed ? '🎉 Assessment Passed!' : 'Keep Practising!'}</h2>
-            <h3>Score: {result.score}/{result.total}</h3>
-            <p>
-              {result.passed
-                ? 'You have successfully completed this section.'
-                : 'You need at least 70% to pass this assessment.'}
-            </p>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  /* =======================================================
      GOETHE B1 MOCK EXAM
   ======================================================= */
 
@@ -1802,9 +1698,9 @@ export default function B1Course() {
         </button>
 
         <div style={{ ...card, marginTop: '20px' }}>
-          <h1>🎓 Goethe B1 Mock Examination</h1>
+          <h1>🎓 B1 Practice Quiz</h1>
           <p>
-            Practise intermediate German with exam-style questions.
+            Review selected B1 grammar and vocabulary with a short practice quiz.
           </p>
 
           <p>

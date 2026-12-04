@@ -828,6 +828,16 @@ const courseSections = [
   }
 ];
 
+const a1ExamPractice = [
+  { skill: 'Hören', english: 'Listening', instruction: 'Listen to the short announcement. Choose the correct answer.', text: 'Achtung! Der Zug nach Berlin fährt heute von Gleis drei. Die Abfahrt ist um zehn Uhr fünfzehn.', question: 'From which platform does the train leave?', options: ['Gleis zwei', 'Gleis drei', 'Gleis vier'], answer: 1, explanation: 'The announcement says: von Gleis drei.' },
+  { skill: 'Hören', english: 'Listening', instruction: 'Listen to the message and identify the appointment time.', text: 'Guten Tag, hier ist die Praxis Müller. Ihr Termin ist am Dienstag um halb elf. Bitte bringen Sie Ihre Versicherungskarte mit.', question: 'When is the appointment?', options: ['Tuesday at 10:30', 'Thursday at 11:30', 'Tuesday at 11:00'], answer: 0, explanation: 'Halb elf means 10:30 in German.' },
+  { skill: 'Lesen', english: 'Reading', instruction: 'Read the notice and answer the question.', text: 'Bäckerei Schmidt: Montag bis Freitag 7:00–18:00 Uhr. Samstag 7:00–13:00 Uhr. Sonntag geschlossen.', question: 'Is the bakery open on Sunday?', options: ['Yes, until 13:00', 'Yes, all day', 'No, it is closed'], answer: 2, explanation: 'Sonntag geschlossen means closed on Sunday.' },
+  { skill: 'Lesen', english: 'Reading', instruction: 'Read the message and choose the correct answer.', text: 'Hallo Sara, ich kann heute leider nicht kommen. Ich bin krank. Können wir uns morgen treffen? Liebe Grüße, Nina', question: 'Why can Nina not come today?', options: ['She is working', 'She is ill', 'She is travelling'], answer: 1, explanation: 'Ich bin krank means I am ill.' },
+  { skill: 'Schreiben', english: 'Writing', instruction: 'Write a short message (about 30 words). Include a greeting, explain that you cannot attend, give a reason and suggest another day.', prompt: 'You have an appointment with a friend today, but you are sick. Write a message to your friend.', checklist: ['A suitable greeting', 'A clear reason (for example: Ich bin krank.)', 'An apology or polite phrase', 'A suggestion for another day', 'A suitable closing'] },
+  { skill: 'Sprechen', english: 'Speaking', instruction: 'Practise introducing yourself aloud. Use the prompts and record yourself if your device supports recording.', prompts: ['Wie heißen Sie?', 'Woher kommen Sie?', 'Wo wohnen Sie?', 'Welche Sprachen sprechen Sie?', 'Was sind Sie von Beruf?'], model: 'Guten Tag. Ich heiße Ali. Ich komme aus Ghana und wohne in Malta. Ich spreche Englisch und ein bisschen Deutsch. Ich arbeite als Lagerassistent.' },
+  { skill: 'Sprechen', english: 'Speaking', instruction: 'Make a polite request. Read the situation, then say a suitable question in German.', situation: 'You are in a café. You want a cup of coffee and a bottle of water. Ask politely.', prompts: ['Ich möchte einen Kaffee, bitte.', 'Und ein Wasser, bitte.', 'Was kostet das?'], model: 'Guten Tag. Ich möchte einen Kaffee und ein Wasser, bitte. Was kostet das?' }
+];
+
 const styles = {
   page: {
     maxWidth: '1200px',
@@ -938,6 +948,15 @@ export default function A1Course() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [flashcardIndex, setFlashcardIndex] = useState(0);
   const [showFlashcardAnswer, setShowFlashcardAnswer] = useState(false);
+  const [vocabularySearch, setVocabularySearch] = useState('');
+  const [savedWords, setSavedWords] = useState(() => safeReadArray('deutschbridge-a1-saved-words'));
+  const [masteredWords, setMasteredWords] = useState(() => safeReadArray('deutschbridge-a1-mastered-words'));
+  const [listeningChoice, setListeningChoice] = useState(null);
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [examAnswers, setExamAnswers] = useState({});
+  const [examSubmitted, setExamSubmitted] = useState({});
+  const [examWriting, setExamWriting] = useState('');
 
   const currentSection = courseSections[sectionIndex];
   const currentLesson = currentSection?.lessons?.[lessonIndex];
@@ -967,15 +986,28 @@ export default function A1Course() {
     ['reading', 'Reading'],
     ['listening', 'Listening'],
     ['speaking', 'Speaking'],
-    ['writing', 'Writing']
+    ['writing', 'Writing'],
+    ['assessment', 'Lesson quiz'],
+    ['goethe', 'Goethe A1 practice']
   ];
 
   useEffect(() => {
-    safeWrite(
-      'deutschbridge-a1-completed',
-      JSON.stringify(completedLessons)
-    );
+    safeWrite('deutschbridge-a1-completed', JSON.stringify(completedLessons));
   }, [completedLessons]);
+
+  useEffect(() => {
+    safeWrite('deutschbridge-a1-saved-words', JSON.stringify(savedWords));
+  }, [savedWords]);
+
+  useEffect(() => {
+    safeWrite('deutschbridge-a1-mastered-words', JSON.stringify(masteredWords));
+  }, [masteredWords]);
+
+  useEffect(() => {
+    setListeningChoice(null);
+    setQuizAnswers({});
+    setQuizSubmitted(false);
+  }, [sectionIndex, lessonIndex]);
 
   useEffect(() => {
     const key = `deutschbridge-a1-writing-${sectionIndex}-${lessonIndex}`;
@@ -1030,12 +1062,9 @@ export default function A1Course() {
       const voices = synthesis.getVoices();
 
       utterance.voice =
-        voices.find(
-          voice => voice.lang?.toLowerCase() === 'de-de'
-        ) ||
-        voices.find(
-          voice => voice.lang?.toLowerCase().startsWith('de')
-        ) ||
+        voices.find(voice => voice.lang?.toLowerCase() === 'de-de' && /google|microsoft|natural|premium/i.test(voice.name)) ||
+        voices.find(voice => voice.lang?.toLowerCase() === 'de-de') ||
+        voices.find(voice => voice.lang?.toLowerCase().startsWith('de')) ||
         null;
     };
 
@@ -1110,6 +1139,28 @@ export default function A1Course() {
     </div>
   );
 
+  const playConversation = () => {
+    const fullText = dialogue.map(([speaker, line]) => `${speaker}: ${line}`).join('. ');
+    speak(fullText);
+  };
+
+  const toggleSavedWord = (word) => {
+    setSavedWords(previous => previous.includes(word)
+      ? previous.filter(item => item !== word)
+      : [...previous, word]);
+  };
+
+  const toggleMasteredWord = (word) => {
+    setMasteredWords(previous => previous.includes(word)
+      ? previous.filter(item => item !== word)
+      : [...previous, word]);
+  };
+
+  const submitLessonQuiz = () => setQuizSubmitted(true);
+  const quizScore = (currentLesson?.quiz || []).reduce(
+    (score, question, index) => score + (quizAnswers[index] === question.answer ? 1 : 0), 0
+  );
+
   /* =========================================================
      NAVIGATION AND PROGRESS
   ========================================================= */
@@ -1173,14 +1224,14 @@ export default function A1Course() {
           DEUTSCHBRIDGE · BEGINNER PROGRAMME
         </p>
 
-        <h1>German A1 — Understand the language</h1>
+        <h1>German A1 — Build your German foundation</h1>
 
         <p style={{ lineHeight: 1.8 }}>
           A guided foundation in real German: vocabulary in context,
           clear grammar explanations, sentence construction,
           everyday conversations, reading, listening, speaking
-          and writing. Quizzes are switched off while we focus
-          on learning.
+          and writing. Use the lessons, vocabulary review and short quizzes to build
+          understanding step by step.
         </p>
 
         <strong>{progress}% of lessons marked as studied</strong>
@@ -1409,6 +1460,19 @@ export default function A1Course() {
           not as isolated translations.
         </p>
 
+        <section style={{ ...styles.panel, background: '#f5fbfb' }}>
+          <strong>Vocabulary progress in this lesson</strong>
+          <p>{vocabulary.filter(word => masteredWords.includes(word[0])).length} of {vocabulary.length} marked as mastered · {vocabulary.filter(word => savedWords.includes(word[0])).length} saved for revision</p>
+          <input
+            type="search"
+            value={vocabularySearch}
+            onChange={event => setVocabularySearch(event.target.value)}
+            placeholder="Search German words or English meanings…"
+            aria-label="Search vocabulary"
+            style={{ width: '100%', padding: '12px', border: '1px solid #d7e2ea', borderRadius: '9px', boxSizing: 'border-box' }}
+          />
+        </section>
+
         <div
           style={{
             display: 'grid',
@@ -1416,7 +1480,7 @@ export default function A1Course() {
             gap: '12px'
           }}
         >
-          {vocabulary.map((word, index) => (
+          {vocabulary.filter(word => `${word[0]} ${word[1]} ${word[2]}`.toLowerCase().includes(vocabularySearch.toLowerCase())).map((word, index) => (
             <article
               key={`${word[0]}-${index}`}
               style={{ ...styles.panel, margin: 0 }}
@@ -1434,6 +1498,14 @@ export default function A1Course() {
               </p>
 
               {audio(word[0])}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+                <button type="button" style={styles.secondary} onClick={() => toggleSavedWord(word[0])}>
+                  {savedWords.includes(word[0]) ? '★ Saved' : '☆ Save word'}
+                </button>
+                <button type="button" style={styles.secondary} onClick={() => toggleMasteredWord(word[0])}>
+                  {masteredWords.includes(word[0]) ? '✓ Mastered' : 'Mark mastered'}
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -1671,6 +1743,10 @@ export default function A1Course() {
       </p>
 
       <section style={styles.panel}>
+        <button type="button" style={styles.button} onClick={playConversation}>
+          ▶ Play complete conversation
+        </button>
+        <button type="button" style={styles.secondary} onClick={stopAudio}>■ Stop audio</button>
         {dialogue.map((line, index) => (
           <div
             key={index}
@@ -1730,10 +1806,13 @@ export default function A1Course() {
             GERMAN TEXT
           </p>
 
-          <p style={{ fontSize: '20px', lineHeight: 2 }}>
-            {passage}
-          </p>
-
+          <div style={{ fontSize: '18px', lineHeight: 2 }}>
+            {dialogue.map((line, index) => (
+              <div key={index} style={{ padding: '7px 0', borderBottom: '1px solid #edf2f7' }}>
+                <strong>{line[0]}:</strong> {line[1]} {audio(line[1])}
+              </div>
+            ))}
+          </div>
           {audio(passage)}
         </section>
 
@@ -1811,11 +1890,21 @@ export default function A1Course() {
         <h3>Think about what you heard</h3>
 
         <p>{currentLesson.listeningQuestion}</p>
-
-        <p>
-          Explain the answer in your own words. Focus on the
-          main meaning rather than producing a perfect translation.
-        </p>
+        <div style={{ display: 'grid', gap: '8px' }}>
+          {(currentLesson.listeningOptions || []).map((option, index) => (
+            <button key={option} type="button"
+              onClick={() => setListeningChoice(index)}
+              style={listeningChoice === index ? styles.button : styles.secondary}>
+              {String.fromCharCode(65 + index)}. {option}
+            </button>
+          ))}
+        </div>
+        {listeningChoice !== null && (
+          <p role="status" style={{ fontWeight: '700', color: listeningChoice === currentLesson.listeningAnswer ? '#087e83' : '#b45309' }}>
+            {listeningChoice === currentLesson.listeningAnswer ? '✓ Correct! Well done.' : 'Not quite. Listen again and try once more.'}
+          </p>
+        )}
+        <p>Listen first without reading, then choose the answer that matches what you heard.</p>
       </section>
     </>
   );
@@ -1957,8 +2046,62 @@ export default function A1Course() {
   );
 
   /* =========================================================
+     LESSON QUIZ / RETRIEVAL PRACTICE
+  ========================================================= */
+
+  const renderAssessment = () => (
+    <>
+      <h2>Check what you have learned</h2>
+      <p>Answer these questions after studying the lesson. You can change your answers before submitting.</p>
+      {(currentLesson.quiz || []).map((question, index) => (
+        <section key={index} style={styles.panel}>
+          <h3>{index + 1}. {question.q}</h3>
+          {question.options.map((option, optionIndex) => (
+            <button key={option} type="button"
+              onClick={() => { setQuizAnswers(previous => ({ ...previous, [index]: optionIndex })); setQuizSubmitted(false); }}
+              style={quizAnswers[index] === optionIndex ? styles.button : styles.secondary}>
+              {option}
+            </button>
+          ))}
+          {quizSubmitted && (
+            <p style={{ fontWeight: '700', color: quizAnswers[index] === question.answer ? '#087e83' : '#b45309' }}>
+              {quizAnswers[index] === question.answer ? '✓ Correct' : `Correct answer: ${question.options[question.answer]}`}
+            </p>
+          )}
+        </section>
+      ))}
+      <button type="button" style={styles.button} onClick={submitLessonQuiz}>Submit answers</button>
+      {quizSubmitted && <h3 role="status">Your score: {quizScore} / {(currentLesson.quiz || []).length}</h3>}
+    </>
+  );
+
+  /* =========================================================
      LESSON VIEW
   ========================================================= */
+
+  const renderGoethePractice = () => (
+    <>
+      <h2>Goethe-Zertifikat A1 · Four-skill practice</h2>
+      <p style={{ lineHeight: 1.8 }}>Practise the four A1 examination skills: listening, reading, writing and speaking. These are original practice activities inspired by common A1 task formats, not official Goethe examination papers.</p>
+      {a1ExamPractice.map((task, index) => (
+        <section key={index} style={{ ...styles.panel, borderLeft: '4px solid #08a6a6' }}>
+          <p style={{ color: '#087e83', fontWeight: 700 }}>{task.skill} · {task.english} · TASK {index + 1}</p>
+          <h3>{task.instruction}</h3>
+          {task.text && <div style={{ background: '#f0f8f8', padding: 14, borderRadius: 10, lineHeight: 1.8 }}><p>{task.text}</p>{audio(task.text)}</div>}
+          {task.question && <>
+            <h4>{task.question}</h4>
+            {task.options.map((option, optionIndex) => <label key={optionIndex} style={{ display: 'block', padding: 8 }}><input type="radio" name={`exam-${index}`} checked={examAnswers[index] === optionIndex} onChange={() => setExamAnswers(previous => ({ ...previous, [index]: optionIndex }))} /> {option}</label>)}
+            <button type="button" style={styles.button} onClick={() => setExamSubmitted(previous => ({ ...previous, [index]: true }))}>Check answer</button>
+            {examSubmitted[index] && <p role="status" style={{ color: examAnswers[index] === task.answer ? '#087e83' : '#b45309', fontWeight: 700 }}>{examAnswers[index] === task.answer ? 'Correct!' : 'Not quite. Try again.'} {task.explanation}</p>}
+          </>}
+          {task.prompt && <><p style={{ fontWeight: 700 }}>{task.prompt}</p><textarea style={styles.input} value={examWriting} onChange={event => setExamWriting(event.target.value)} placeholder="Schreibe deine Nachricht hier …" /><p>{examWriting.trim().split(/\s+/).filter(Boolean).length} words</p><h4>Writing checklist</h4><ul>{task.checklist.map(item => <li key={item}>{item}</li>)}</ul></>}
+          {task.situation && <><p><strong>Situation:</strong> {task.situation}</p><ul>{task.prompts.map(item => <li key={item}>{item} {audio(item)}</li>)}</ul><h4>Model response</h4><p>{task.model}</p>{audio(task.model)}</>}
+          {task.prompts && !task.situation && <><ul>{task.prompts.map(item => <li key={item}>{item} {audio(item)}</li>)}</ul><h4>Model introduction</h4><p>{task.model}</p>{audio(task.model)}</>}
+        </section>
+      ))}
+      <section style={styles.panel}><h3>Exam preparation reminder</h3><p>Practise understanding the main message, dates, times, prices, places and personal details. In speaking tasks, answer simply and clearly. In writing tasks, use short sentences and check word order.</p></section>
+    </>
+  );
 
   const renderLesson = () => (
     <>
@@ -2018,6 +2161,8 @@ export default function A1Course() {
         {lessonTab === 'listening' && renderListening()}
         {lessonTab === 'speaking' && renderSpeaking()}
         {lessonTab === 'writing' && renderWriting()}
+        {lessonTab === 'assessment' && renderAssessment()}
+        {lessonTab === 'goethe' && renderGoethePractice()}
       </section>
 
       <section style={styles.panel}>

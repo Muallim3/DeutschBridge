@@ -7,14 +7,13 @@ import B1Course from './B1Course';
 import B2Course from './B2Course';
 import C1Course from './C1Course';
 import C2Course from './C2Course';
+import ConversationCourse from './ConversationCourse';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('Dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-
-  // =========================================
-  // COURSE COMPONENTS
-  // =========================================
+  const [activePage, setActivePage] = useState('Homepage');
+  const [sidebarOpen, setSidebarOpen] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth > 760
+  );
 
   const courseComponents = {
     'A1 Course': A1Course,
@@ -23,11 +22,8 @@ export default function App() {
     'B2 Course': B2Course,
     'C1 Course': C1Course,
     'C2 Course': C2Course,
+    'Conversation Course': ConversationCourse,
   };
-
-  // =========================================
-  // COURSE INFORMATION
-  // =========================================
 
   const courses = [
     {
@@ -74,11 +70,8 @@ export default function App() {
     },
   ];
 
-  // =========================================
-  // SIDEBAR MENU
-  // =========================================
-
   const menuItems = [
+    { name: 'Homepage', icon: '🏡' },
     { name: 'Dashboard', icon: '🏠' },
     { name: 'Courses', icon: '📚' },
     { name: 'A1 Course', icon: '🌱' },
@@ -87,14 +80,15 @@ export default function App() {
     { name: 'B2 Course', icon: '🌲' },
     { name: 'C1 Course', icon: '🏆' },
     { name: 'C2 Course', icon: '🎓' },
+    { name: 'Conversation Course', icon: '🗣️' },
   ];
-
-  // =========================================
-  // NAVIGATION
-  // =========================================
 
   const openCourse = (level) => {
     setActivePage(`${level} Course`);
+
+    if (window.innerWidth <= 760) {
+      setSidebarOpen(false);
+    }
   };
 
   const navigateTo = (page) => {
@@ -104,10 +98,6 @@ export default function App() {
       setSidebarOpen(false);
     }
   };
-
-  // =========================================
-  // SHARED STYLES
-  // =========================================
 
   const pageStyle = {
     minHeight: '100vh',
@@ -137,16 +127,16 @@ export default function App() {
     gap: '18px',
   };
 
-  // =========================================
-  // ACTIVE COURSE
-  // =========================================
-
   const ActiveCourse = courseComponents[activePage];
 
   return (
     <div style={pageStyle}>
       <style>
         {`
+          * {
+            box-sizing: border-box;
+          }
+
           .db-layout {
             display: flex;
             min-height: 100vh;
@@ -202,6 +192,43 @@ export default function App() {
             box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12) !important;
           }
 
+          .db-home-hero {
+            background: linear-gradient(120deg, #102a43, #087f8c);
+            color: #ffffff;
+            padding: 45px;
+            border-radius: 22px;
+            margin-bottom: 30px;
+          }
+
+          .db-home-hero h1 {
+            font-size: 34px;
+            line-height: 1.3;
+            margin-top: 0;
+          }
+
+          .db-home-hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 750px;
+          }
+
+          .db-home-shortcut {
+            background: #ffffff;
+            border: 1px solid #e5eaf0;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: left;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            color: #102a43;
+          }
+
+          .db-home-shortcut:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(16, 42, 67, 0.10);
+          }
+
           @media (max-width: 760px) {
             .db-layout {
               display: block;
@@ -213,6 +240,7 @@ export default function App() {
               left: 0;
               bottom: 0;
               height: 100vh;
+              max-height: 100dvh;
               box-shadow: 5px 0 20px rgba(0,0,0,0.15);
             }
 
@@ -247,6 +275,18 @@ export default function App() {
             .db-badge {
               display: none;
             }
+
+            .db-home-hero {
+              padding: 28px 22px;
+            }
+
+            .db-home-hero h1 {
+              font-size: 25px;
+            }
+
+            .db-home-hero p {
+              font-size: 14px;
+            }
           }
 
           @media (max-width: 420px) {
@@ -261,15 +301,17 @@ export default function App() {
             .db-welcome {
               padding: 20px !important;
             }
+
+            .db-home-hero {
+              padding: 23px 18px;
+            }
           }
         `}
       </style>
 
       <div className="db-layout">
 
-        {/* =====================================
-            SIDEBAR
-        ===================================== */}
+        {/* SIDEBAR */}
 
         <aside
           className="db-sidebar"
@@ -296,7 +338,7 @@ export default function App() {
             <span style={{ color: '#08a6a6' }}>Bridge</span>
           </div>
 
-          <div style={{ padding: '0 12px' }}>
+          <div style={{ padding: '0 12px', overflowY: 'auto' }}>
             <p
               style={{
                 color: '#9fb3c8',
@@ -354,9 +396,7 @@ export default function App() {
           </div>
         </aside>
 
-        {/* =====================================
-            MAIN AREA
-        ===================================== */}
+        {/* MAIN AREA */}
 
         <main className="db-main">
 
@@ -424,13 +464,226 @@ export default function App() {
             </div>
           </header>
 
-          {/* =====================================
-              DASHBOARD
-          ===================================== */}
+          {/* HOMEPAGE */}
+
+          {activePage === 'Homepage' && (
+            <section className="db-content">
+
+              <div className="db-home-hero">
+                <div
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 'bold',
+                    letterSpacing: '2px',
+                    color: '#8ee5df',
+                    marginBottom: '15px',
+                  }}
+                >
+                  WILLKOMMEN BEI DEUTSCHBRIDGE
+                </div>
+
+                <h1>
+                  Your Journey to German Fluency Starts Here! 🇩🇪
+                </h1>
+
+                <p>
+                  Welcome to DeutschBridge, your complete German
+                  learning platform. Learn German from A1 beginner
+                  level to C2 proficiency through structured lessons,
+                  vocabulary, grammar, listening, speaking, reading
+                  and writing practice.
+                </p>
+
+                <p>
+                  Build your confidence, improve your communication
+                  skills and prepare for internationally recognised
+                  German language examinations.
+                </p>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '12px',
+                    marginTop: '25px',
+                  }}
+                >
+                  <button
+                    onClick={() => navigateTo('Courses')}
+                    className="db-action-button"
+                    style={{
+                      ...buttonStyle,
+                      background: '#08a6a6',
+                      color: '#ffffff',
+                      padding: '14px 23px',
+                      fontWeight: 'bold',
+                    }}
+                  >
+                    Explore Courses →
+                  </button>
+
+                  <button
+                    onClick={() => navigateTo('Dashboard')}
+                    className="db-action-button"
+                    style={{
+                      ...buttonStyle,
+                      background: '#ffffff',
+                      color: '#102a43',
+                      padding: '14px 23px',
+                      fontWeight: 'bold',
+                    }}
+                  >
+                    Open Dashboard
+                  </button>
+                </div>
+              </div>
+
+              {/* QUICK ACCESS */}
+
+              <h2 style={{ marginBottom: '8px' }}>
+                Start Learning
+              </h2>
+
+              <p style={{ color: '#718096', marginBottom: '20px' }}>
+                Choose where you would like to begin your German learning journey.
+              </p>
+
+              <div style={gridStyle}>
+                {courses.map((course) => (
+                  <button
+                    key={course.level}
+                    className="db-home-shortcut"
+                    onClick={() => openCourse(course.level)}
+                  >
+                    <div style={{ fontSize: '38px', marginBottom: '12px' }}>
+                      {course.icon}
+                    </div>
+
+                    <h3 style={{ margin: '0 0 7px' }}>
+                      {course.level} – {course.name}
+                    </h3>
+
+                    <p
+                      style={{
+                        color: '#718096',
+                        fontSize: '14px',
+                        lineHeight: 1.6,
+                        margin: 0,
+                      }}
+                    >
+                      {course.description}
+                    </p>
+
+                    <div
+                      style={{
+                        color: '#087f7f',
+                        fontWeight: 'bold',
+                        fontSize: '13px',
+                        marginTop: '15px',
+                      }}
+                    >
+                      Start Learning →
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* CONVERSATION COURSE */}
+
+              <div
+                style={{
+                  ...cardStyle,
+                  marginTop: '30px',
+                  border: '2px solid #08a6a6',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '20px',
+                }}
+              >
+                <div style={{ flex: '1 1 250px' }}>
+                  <div style={{ fontSize: '35px' }}>🗣️</div>
+
+                  <h2 style={{ marginBottom: '8px' }}>
+                    German Conversation A1–C2
+                  </h2>
+
+                  <p style={{ color: '#718096', lineHeight: 1.7 }}>
+                    Improve your German speaking skills through
+                    realistic conversations, vocabulary, pronunciation
+                    and listening practice.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => navigateTo('Conversation Course')}
+                  className="db-action-button"
+                  style={{
+                    ...buttonStyle,
+                    background: '#102a43',
+                    color: '#ffffff',
+                    padding: '14px 22px',
+                    fontWeight: 'bold',
+                  }}
+                >
+                  Explore Conversations →
+                </button>
+              </div>
+
+              {/* LEARNING INFORMATION */}
+
+              <div
+                style={{
+                  ...cardStyle,
+                  marginTop: '30px',
+                }}
+              >
+                <h2 style={{ marginTop: 0 }}>
+                  Your Complete German Learning Path
+                </h2>
+
+                <p style={{ color: '#718096', lineHeight: 1.8 }}>
+                  DeutschBridge takes you through six internationally
+                  recognised German proficiency levels, from your
+                  first German words to advanced academic and
+                  professional communication.
+                </p>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    marginTop: '20px',
+                  }}
+                >
+                  {courses.map((course) => (
+                    <button
+                      key={course.level}
+                      onClick={() => openCourse(course.level)}
+                      className="db-action-button"
+                      style={{
+                        ...buttonStyle,
+                        background: '#edf7f7',
+                        color: '#087f7f',
+                        padding: '12px 18px',
+                        fontWeight: 'bold',
+                      }}
+                    >
+                      {course.icon} {course.level}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+            </section>
+          )}
+
+          {/* DASHBOARD */}
 
           {activePage === 'Dashboard' && (
             <section className="db-content">
-
               <div
                 className="db-welcome"
                 style={{
@@ -531,24 +784,12 @@ export default function App() {
                 ))}
               </div>
 
-              {/* LEARNING PATH */}
-
-              <div
-                style={{
-                  ...cardStyle,
-                  marginTop: '30px',
-                }}
-              >
+              <div style={{ ...cardStyle, marginTop: '30px' }}>
                 <h2 style={{ marginTop: 0 }}>
                   Your German Learning Path
                 </h2>
 
-                <p
-                  style={{
-                    color: '#718096',
-                    lineHeight: 1.7,
-                  }}
-                >
+                <p style={{ color: '#718096', lineHeight: 1.7 }}>
                   Progress through six German proficiency levels,
                   from your first German words to advanced academic
                   and professional communication.
@@ -579,25 +820,32 @@ export default function App() {
                     </button>
                   ))}
                 </div>
+
+                <button
+                  onClick={() => navigateTo('Conversation Course')}
+                  style={{
+                    ...buttonStyle,
+                    background: '#102a43',
+                    color: '#fff',
+                    padding: '13px 18px',
+                    marginTop: '20px',
+                    width: '100%',
+                  }}
+                >
+                  🗣️ Explore German Conversation A1–C2
+                </button>
               </div>
             </section>
           )}
 
-          {/* =====================================
-              COURSES PAGE
-          ===================================== */}
+          {/* COURSES PAGE */}
 
           {activePage === 'Courses' && (
             <section className="db-content">
               <h1>German Courses</h1>
 
-              <p
-                style={{
-                  color: '#718096',
-                  marginBottom: '25px',
-                }}
-              >
-                Choose your German learning level.
+              <p style={{ color: '#718096', marginBottom: '25px' }}>
+                Choose your German learning course.
               </p>
 
               <div
@@ -618,7 +866,6 @@ export default function App() {
                     </div>
 
                     <h2>{course.level}</h2>
-
                     <h3>{course.name}</h3>
 
                     <p
@@ -647,13 +894,44 @@ export default function App() {
                     </button>
                   </div>
                 ))}
+
+                <div
+                  className="db-course-card"
+                  style={{
+                    ...cardStyle,
+                    border: '2px solid #08a6a6',
+                  }}
+                >
+                  <div style={{ fontSize: '40px' }}>🗣️</div>
+
+                  <h2>Conversation</h2>
+                  <h3>German Conversation A1–C2</h3>
+
+                  <p style={{ color: '#718096', lineHeight: 1.6 }}>
+                    Develop natural German communication through
+                    realistic dialogues, vocabulary and speaking practice.
+                  </p>
+
+                  <button
+                    onClick={() => navigateTo('Conversation Course')}
+                    className="db-action-button"
+                    style={{
+                      ...buttonStyle,
+                      width: '100%',
+                      padding: '13px',
+                      background: '#08a6a6',
+                      color: '#ffffff',
+                      fontWeight: 'bold',
+                    }}
+                  >
+                    Open Conversation Course
+                  </button>
+                </div>
               </div>
             </section>
           )}
 
-          {/* =====================================
-              ALL SIX COURSE PAGES
-          ===================================== */}
+          {/* ACTIVE COURSES */}
 
           {ActiveCourse && (
             <section className="db-course-wrapper">
@@ -661,11 +939,10 @@ export default function App() {
             </section>
           )}
 
-          {/* =====================================
-              FALLBACK PAGE
-          ===================================== */}
+          {/* FALLBACK */}
 
           {!ActiveCourse &&
+            activePage !== 'Homepage' &&
             activePage !== 'Dashboard' &&
             activePage !== 'Courses' && (
               <section className="db-content">
@@ -677,7 +954,7 @@ export default function App() {
                   </p>
 
                   <button
-                    onClick={() => navigateTo('Dashboard')}
+                    onClick={() => navigateTo('Homepage')}
                     style={{
                       ...buttonStyle,
                       background: '#08a6a6',
@@ -685,7 +962,7 @@ export default function App() {
                       padding: '12px 20px',
                     }}
                   >
-                    Return to Dashboard
+                    Return to Homepage
                   </button>
                 </div>
               </section>
